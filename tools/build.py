@@ -67,6 +67,28 @@ PRODUCTS = [
 ]
 BY_SLUG = {p["slug"]: p for p in PRODUCTS}
 
+# Side-by-side facts, taken only from Bincoo's published specs ("—" = not published)
+COMPARE = [
+ ("Type", ["Smart espresso machine", "Grind &amp; brew pour-over", "Automatic pour-over brewer", "Commercial pour-over, 3 heads"]),
+ ("Brewing", ["Espresso, cold extraction, milk steaming", "Pour-over with built-in burr grinder; tea and hot water", "6 presets &middot; 3 pour techniques", "Simultaneous brewing on all 3 heads"]),
+ ("Throughput", ["&mdash;", "About 3 min per brew", "&mdash;", "75&ndash;90 cups per hour"]),
+ ("Control", ["3.4&Prime; touch screen + Bluetooth app", "4.3&Prime; HD touch screen + Bincoo mini-program", "Touch panel + Bluetooth mini-program", "3 colour touch screens"]),
+ ("Water supply", ["Automatic, external inlet supported", "&mdash;", "Automatic, external water line", "Direct water connection"]),
+ ("Power", ["2600 W &middot; 220 V ~ 50 Hz", "1130 W heating &middot; 220 V ~ 50 Hz", "&mdash;", "3400 W &middot; 220&ndash;240 V &middot; dedicated 16 A"]),
+ ("Size &amp; weight", ["300 &times; 340 &times; 339 mm &middot; 11 kg", "22 &times; 16 &times; 36 cm &middot; 11.7 kg", "&mdash;", "780 &times; 430 &times; 640 mm &middot; 40&ndash;45 kg"]),
+ ("Colours", ["Black &middot; White", "Black &middot; White", "Black &middot; White", "Black"]),
+]
+
+def compare_table(p=""):
+    head = "".join(f'<th scope="col"><a href="{p}products/{x["slug"]}.html">{x["name"]}</a></th>' for x in PRODUCTS)
+    rows = "".join(f'<tr><th scope="row">{label}</th>' + "".join(f"<td>{v}</td>" for v in vals) + "</tr>" for label, vals in COMPARE)
+    price = '<tr data-price><th scope="row">Retail ref. (USD)</th>' + "".join(f'<td>{x["price"] or "On request"}</td>' for x in PRODUCTS) + "</tr>"
+    return f'''<div class="compare" id="compare" data-reveal>
+          <h3 class="compare__title">Compare them <em>side by side.</em></h3>
+          <div class="table-wrap compare__wrap" tabindex="0" role="region" aria-label="Machine comparison, scrolls sideways"><table class="compare-table"><thead><tr><td></td>{head}</tr></thead><tbody>{rows}{price}</tbody></table></div>
+          <p class="compare__note">&mdash; not published by Bincoo. Prices are retail references; final pricing comes from the authorized distributor in your market.</p>
+        </div>'''
+
 HERO = [
  dict(slug="lucid", name="Lucid", logo="lucid.svg", image="s2-black", alt="Bincoo Lucid smart espresso machine in black",
       chips=[(I["screen"], "3.4&Prime; touch screen + app"), (I["gauge"], "3&ndash;12 bar profiling"), ("58", "mm professional group head")]),
@@ -121,24 +143,23 @@ def card(pr, i, p=""):
     alt_img = img(pr["alt"], p, f'{pr["name"]} in white', "alt") if pr["alt"] else ""
     return f'''
       <article class="p-card" data-reveal>
-        <a class="p-card__link" href="{href}" aria-label="View {pr['name']}"></a>
+        <a class="p-card__link" href="{href}" tabindex="-1" aria-hidden="true"></a>
         <div class="p-card__media"{photo_bg(pr["main"])}>
-          <span class="p-card__index">0{i}</span>
           <span class="p-card__tag">{pr['tag']}</span>
           {img(pr["main"], p, pr["full"], "main" + (" is-photo" if is_photo(pr["main"]) else ""))}
           {alt_img}
         </div>
         <div class="p-card__body">
-          <span class="p-card__cat">{pr['cat']}</span>
           <h3 class="p-card__name">{pr['name']}</h3>
+          <span class="p-card__cat">{pr['cat']}</span>
           <p class="p-card__desc">{pr['card_desc']}</p>
           <div class="p-card__foot">
-            {f'<div class="price"><small>Retail ref. (USD)</small><strong>{pr["price"]}</strong></div>' if pr["price"] else '<div></div>'}
+            {f'<div class="price"><small>Retail ref. (USD)</small><strong>{pr["price"]}</strong></div>' if pr["price"] else '<div class="price"><small>Pricing</small><strong>On request</strong></div>'}
             <div class="swatches" aria-label="Available in {' and '.join(c.lower() for c, _ in PDP[pr['slug']]['colors'])}">{''.join(f'<span class="swatch swatch--{c.lower()}"></span>' for c, _ in PDP[pr['slug']]['colors'])}</div>
           </div>
           <div class="p-card__actions">
             <a class="btn btn--sm" href="{href}">View details {I['arrow']}</a>
-            <a class="btn btn--sm btn--ghost" href="#" data-wa="{pr['full']}">{I['wa']} Find a distributor</a>
+            <a class="btn btn--sm btn--wa" href="#" data-wa="{pr['full']}">{I['wa']} Ask on WhatsApp</a>
           </div>
         </div>
       </article>'''
@@ -180,17 +201,17 @@ def header(p="", home=True):
     base = "" if home else f"{p}"
     nav = "".join(f'<a href="{base}{h}">{t}</a>' for t, h in NAV)
     home_href = "#top" if home else p
+    # Short logo splash on the home page only; deep links from Instagram open straight on the machine
+    preloader = f'''<div class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      {bincoo(p=p)}
+      <div class="preloader__by">Exclusive by {kuvani(p=p)}</div>
+    </div>
+  </div>''' if home else ""
     return f'''
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="preloader" aria-hidden="true">
-    <div class="preloader__inner">
-      {bincoo(p=p)}
-      <div class="preloader__bar"><span></span></div>
-      <div class="preloader__by">Exclusive by {kuvani(p=p)}</div>
-    </div>
-  </div>
-  <div class="progress" aria-hidden="true"><span></span></div>
+  {preloader}
 
   <div class="topbar">
     <div class="container">
@@ -214,6 +235,7 @@ def header(p="", home=True):
           <span class="theme-toggle__knob"></span>{I['sun']}{I['moon']}
         </button>
         <a class="btn btn--sm" href="{base}#inquiry">Find a distributor</a>
+        <a class="header__wa" href="https://wa.me/{WA}" data-wa="" aria-label="Ask on WhatsApp">{I['wa']}</a>
         <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
       </div>
     </div>
@@ -283,8 +305,6 @@ def footer(p="", home=True):
 # ---------------------------------------------------------------- home
 def home():
     p = ""
-    marquee_items = ["Coffee, <em>reimagined</em>", "Smart machines", "Exceptional brewing", "Exclusive by KUVANI", "Middle East &amp; North Africa", "For business <em>only</em>"]
-    group = "".join(f'<span class="marquee__item">{t}</span>{I["star"]}' for t in marquee_items)
     cards = "".join(card(pr, i + 1) for i, pr in enumerate(PRODUCTS))
     copts = country_options()
 
@@ -301,7 +321,7 @@ def home():
         f'<span class="hero__dot-bar"><i></i></span><span class="hero__dot-logo hero__dot-logo--{h["slug"]}"><img class="mlogo mlogo--light" src="{p}assets/img/brand/machines/{h["logo"].replace(".", "-black.")}" alt="" aria-hidden="true"><img class="mlogo mlogo--dark" src="{p}assets/img/brand/machines/{h["logo"].replace(".", "-white.")}" alt="" aria-hidden="true"><span class="sr-only">{h["name"]}</span></span></button>'
         for k, h in enumerate(HERO))
 
-    def chapter(n, flip, photo, photo_alt, tile, tile_alt, eyebrow, title, text, stats, ticks, slug, full, wide=False):
+    def chapter(flip, photo, photo_alt, tile, tile_alt, title, text, stats, ticks, slug, full, wide=False):
         st = "".join(f'<div class="stat"><strong>{a}</strong><span>{b}</span></div>' for a, b in stats)
         return f'''
       <article class="chapter{' chapter--flip' if flip else ''}">
@@ -310,40 +330,38 @@ def home():
           <div class="chapter__tile" data-reveal="scale" style="--d:.25s{'; background:' + edge_color(tile) if is_photo(tile) else ''}">{img(tile, p, tile_alt, "is-photo" if is_photo(tile) else "")}</div>
         </div>
         <div class="chapter__body">
-          <span class="chapter__num" aria-hidden="true">{n}</span>
-          <span class="eyebrow eyebrow--accent" data-reveal>{eyebrow}</span>
-          <h2 class="h2" data-split>{title}</h2>
-          <p class="lead" data-reveal>{text}</p>
+          <h3 class="h2" data-split>{title}</h3>
+          <p class="lead" data-reveal><strong>{BY_SLUG[slug]['name']}.</strong> {text}</p>
           <ul class="ticks" data-stagger=".08">{''.join(f'<li data-reveal>{I["tick"]}<span>{t}</span></li>' for t in ticks)}</ul>
           <div class="chapter__stats" data-reveal>{st}</div>
           <div class="chapter__ctas" data-reveal>
-            <a class="btn" href="products/{slug}.html">Explore the machine {I['arrow']}</a>
-            <a class="btn btn--ghost" href="#" data-wa="{full}">{I['wa']} Find a distributor</a>
+            <a class="btn" href="products/{slug}.html">Explore {BY_SLUG[slug]['name']} {I['arrow']}</a>
+            <a class="btn btn--wa" href="#" data-wa="{full}">{I['wa']} Ask on WhatsApp</a>
           </div>
         </div>
       </article>'''
 
     chapters = (
-        chapter("01", False, "s2-life-white", "Bincoo Lucid in white pulling an espresso shot", "s2-black", "Lucid in black",
-                "Lucid &middot; Espresso", "Espresso with <em>true intelligence.</em>",
+        chapter(False, "s2-life-white", "Bincoo Lucid in white pulling an espresso shot", "s2-black", "Lucid in black",
+                "Espresso with <em>true intelligence.</em>",
                 "Two ways to control every shot: a 3.4-inch HD touch screen on the machine, or the Bincoo app over Bluetooth. Pressure, temperature, pre-infusion and volume are all yours to tune.",
                 [("3&ndash;12<small>bar</small>", "Adjustable extraction pressure"), ("58<small>mm</small>", "Professional thermal group head"), ("88&ndash;96<small>&deg;C</small>", "Extraction temperature")],
                 ["Triple pumps and dual instant boilers &mdash; brew and steam at the same time", "4 NTC sensors with PID for rock-steady temperature", "One-touch puck clearing and automatic water supply"],
                 "lucid", PRODUCTS[0]["full"]) +
-        chapter("02", True, "po-life-touch", "Bincoo Orchestra machine being operated on a kitchen counter", "po-white", "Orchestra in white",
-                "Orchestra &middot; Grind &amp; Brew", "The pour-over ritual, <em>perfected by machine.</em>",
+        chapter(True, "po-life-touch", "Bincoo Orchestra machine being operated on a kitchen counter", "po-white", "Orchestra in white",
+                "The pour-over ritual, <em>perfected by machine.</em>",
                 "It grinds fresh with a 38&nbsp;mm six-star steel burr, then blooms, pours and drips in precise stages. Build recipes in the Bincoo mini-program and sync them straight to the 4.3-inch screen.",
                 [("80", "Grind adjustment steps"), ("4.3<small>&Prime;</small>", "HD IPS touch screen"), ("~3<small>min</small>", "Bean to cup")],
                 ["Adjustable 60&ndash;120 RPM grinding with plasma static elimination", "Coffee, tea and hot water from one machine", "All-metal body, food-grade glass dripper and carafe"],
                 "orchestra", PRODUCTS[1]["full"]) +
-        chapter("03", False, "cp-life-dark", "Bincoo Orbit brewing pour-over coffee beside an iced coffee", "cp-black", "Orbit in black",
-                "Orbit &middot; Automatic Pour-Over", "Hand-pour craft, <em>on repeat.</em>",
+        chapter(False, "cp-life-dark", "Bincoo Orbit brewing pour-over coffee beside an iced coffee", "cp-black", "Orbit in black",
+                "Hand-pour craft, <em>on repeat.</em>",
                 "Orbit automates the techniques baristas pour by hand &mdash; one-pour, three-stage and the four-to-six method &mdash; with PID heating that holds temperature from the first drop to the last.",
                 [("40&ndash;95<small>&deg;C</small>", "PID heating range"), ("6", "Preset brewing modes"), ("1:16", "Default brew ratio")],
                 ["Automatic water supply &mdash; connect a water line for non-stop service", "Touch panel plus Bluetooth mini-program control", "Magnetic drip tray and conical filter cup for easy cleaning"],
                 "orbit", PRODUCTS[2]["full"]) +
-        chapter("04", True, "po6-dark", "Bincoo Harmony triple-head commercial pour-over machine", "po6-front", "Harmony commercial pour-over machine",
-                "Harmony &middot; Commercial Pour-Over", "Pour-over at <em>caf&eacute; speed.</em>",
+        chapter(True, "po6-dark", "Bincoo Harmony triple-head commercial pour-over machine", "po6-front", "Harmony commercial pour-over machine",
+                "Pour-over at <em>caf&eacute; speed.</em>",
                 "Three brew heads, three dedicated touch screens and PID control from 80&ndash;96&nbsp;&deg;C let Harmony brew three specialty pour-overs at once &mdash; up to 90 cups an hour, each one to the same recipe.",
                 [("3", "Independent brew heads"), ("75&ndash;90", "Cups per hour"), ("48", "Saved recipes")],
                 ["Three colour touch screens &mdash; direct control of every station", "Up to 6 programmable pouring stages, with bloom and pause control", "Rapid flow-through heating and direct water supply for continuous service"],
@@ -361,7 +379,7 @@ def home():
             ("bell", "Hotels &amp; restaurants", "Barista-quality coffee for lobbies, suites, breakfast service and fine dining."),
             ("office", "Offices &amp; workspaces", "Smart, intuitive machines that make great coffee an everyday perk for your team."),
             ("store", "Retailers &amp; distributors", "Stock official Bincoo machines with direct support from the regional distributor.")]
-    segments = "".join(f'<article class="segment" data-reveal><span class="segment__icon">{I[i]}</span><h3>{t}</h3><p>{d}</p></article>' for i, t, d in segs)
+    segments = "".join(f'<article class="segment" data-reveal><h3>{t}</h3><p>{d}</p></article>' for i, t, d in segs)
 
     bens = [("Exclusive regional partner", "KUVANI is Bincoo&rsquo;s exclusive partner for the Middle East &amp; North Africa &mdash; you&rsquo;re buying from the source."),
             ("Partner pricing", "Distributor terms shaped around your market, product mix and volumes &mdash; not a one-size retail price."),
@@ -369,7 +387,7 @@ def home():
             ("Regional focus", "Dedicated to the Middle East &amp; North Africa, from the Gulf and the Levant to North Africa."),
             ("Genuine Bincoo products", "Official machines exactly as the brand designed them, supplied through the authorised channel."),
             ("Distributor-led, by design", "No direct sales to end customers &mdash; every purchase goes through an authorized distributor in your market.")]
-    benefits = "".join(f'<div class="benefit" data-reveal><b>0{k+1}</b><h3>{t}</h3><p>{d}</p></div>' for k, (t, d) in enumerate(bens))
+    benefits = "".join(f'<div class="benefit" data-reveal><h3>{t}</h3><p>{d}</p></div>' for k, (t, d) in enumerate(bens))
 
     steps_data = [("Get in touch", "Tell us your country and what you&rsquo;re looking for &mdash; buying, or becoming a distributor."),
                   ("Meet your distributor", "We connect you with the authorized Bincoo distributor for your market."),
@@ -398,7 +416,6 @@ def home():
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__copy">
-          <span class="eyebrow eyebrow--accent" data-intro style="--d:.1s">Official Bincoo &middot; Middle East &amp; North Africa</span>
           <h1 class="hero__title" data-split>Coffee, <em>reimagined</em><br>for the region.</h1>
           <p class="lead" data-intro style="--d:.55s">Bincoo&rsquo;s smart espresso and pour-over machines are now available across the Middle East &amp; North Africa &mdash; exclusively through KUVANI and a network of authorized distributors in each market.</p>
           <div class="hero__ctas" data-intro style="--d:.7s">
@@ -428,20 +445,18 @@ def home():
       <div class="container"><a class="scroll-cue" href="#collection" data-intro style="--d:1s"><span></span>Scroll to discover</a></div>
     </section>
 
-    <div class="marquee" aria-hidden="true"><div class="marquee__track"><div class="marquee__group">{group}</div><div class="marquee__group">{group}</div></div></div>
-
     <!-- Collection -->
     <section class="section" id="collection">
       <div class="container">
         <div class="section-head section-head--split">
           <div style="display:grid;gap:22px">
-            <span class="eyebrow" data-reveal>The collection</span>
             <h2 data-split>Four machines. <em>One standard</em> of precision.</h2>
           </div>
           <p class="lead" data-reveal>Our launch line-up brings Bincoo&rsquo;s most advanced brewers to the region &mdash; from dual-boiler espresso to fully automatic pour-over and the triple-head Harmony for commercial service. Prices are retail references; final pricing is set by the authorized distributor in each market.</p>
         </div>
         <div class="products-grid" data-stagger=".12">{cards}
         </div>
+        {compare_table()}
       </div>
     </section>
 
@@ -449,7 +464,6 @@ def home():
     <section class="section section--alt" id="machines">
       <div class="container">
         <div class="section-head section-head--center">
-          <span class="eyebrow" data-reveal>Inside the machines</span>
           <h2 data-split>Engineered for the <em>perfect cup.</em></h2>
         </div>
         {chapters}
@@ -472,7 +486,6 @@ def home():
     <section class="hscroll" aria-label="Gallery">
       <div class="hscroll__sticky">
         <div class="container"><div class="section-head" style="margin-bottom:0">
-          <span class="eyebrow" data-reveal>In the wild</span>
           <h2 data-split>Made for <em>every counter.</em></h2>
         </div></div>
         <div class="hscroll__track">{hitems}</div>
@@ -484,7 +497,6 @@ def home():
       <div class="container">
         <div class="b2b-banner" data-reveal="scale">
           <div style="display:grid;gap:22px">
-            <span class="eyebrow">Become a distributor</span>
             <h2 data-split>Grow with Bincoo in <em>your market.</em></h2>
           </div>
           <div style="display:grid;gap:26px">
@@ -499,7 +511,6 @@ def home():
 
         <div class="section-head section-head--split" style="margin-top:clamp(90px,12vw,150px)">
           <div style="display:grid;gap:22px">
-            <span class="eyebrow" data-reveal>Why Bincoo MENA</span>
             <h2 data-split>A partner, <em>not a checkout.</em></h2>
           </div>
           <p class="lead" data-reveal>Every account is handled personally by our team &mdash; from the first inquiry to delivery and beyond.</p>
@@ -519,7 +530,6 @@ def home():
           </div>
         </div>
         <div class="about__body">
-          <span class="eyebrow" data-reveal>About us</span>
           <h2 data-split>The official home of Bincoo <em>in the region.</em></h2>
           <p class="lead" data-reveal>Bincoo designs smart coffee machines and brewing tools that let everyone who loves coffee become their own barista. Bincoo MENA brings that range to the Middle East &amp; North Africa &mdash; operated exclusively by KUVANI.</p>
           <p class="lead" data-reveal>We don&rsquo;t sell directly to end customers. Bincoo MENA works through authorized distributors in each market, backing them with genuine Bincoo machines, partner pricing and hands-on support.</p>
@@ -533,7 +543,6 @@ def home():
     <section class="section" id="process">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow" data-reveal>How it works</span>
           <h2 data-split>From inquiry to <em>first pour.</em></h2>
         </div>
         <div class="steps" data-stagger=".12">{steps}</div>
@@ -544,7 +553,6 @@ def home():
     <section class="section section--alt" id="faq">
       <div class="container faq">
         <div class="section-head" style="margin-bottom:0">
-          <span class="eyebrow" data-reveal>FAQ</span>
           <h2 data-split>Good to <em>know.</em></h2>
           <p class="lead" data-reveal>Can&rsquo;t find what you&rsquo;re looking for? Message us on WhatsApp and we&rsquo;ll get back to you.</p>
           <div data-reveal><a class="btn btn--wa" href="#" data-wa="">{I['wa']} Ask on WhatsApp</a></div>
@@ -557,11 +565,10 @@ def home():
     <section class="section" id="inquiry">
       <div class="container inquiry">
         <aside class="inquiry__aside">
-          <span class="eyebrow" data-reveal>Contact</span>
           <h2 data-split>Let&rsquo;s get <em>in touch.</em></h2>
           <p class="lead" data-reveal>Looking for Bincoo in your country, or want to become an authorized distributor? Tell us a little about you and our team will get back to you.</p>
           <div class="contact-list" data-stagger=".08">
-            <a class="contact-item" data-reveal href="https://wa.me/{WA}" target="_blank" rel="noopener"><span class="contact-item__icon" style="color:#1f8f4e">{I['wa']}</span><span><small>WhatsApp</small><strong>{PHONE}</strong></span>{I['arrow_ur']}</a>
+            <a class="contact-item" data-reveal href="https://wa.me/{WA}" target="_blank" rel="noopener"><span class="contact-item__icon contact-item__icon--wa">{I['wa']}</span><span><small>WhatsApp</small><strong>{PHONE}</strong></span>{I['arrow_ur']}</a>
             <a class="contact-item" data-reveal href="tel:+{WA}"><span class="contact-item__icon">{I['phone']}</span><span><small>Call us</small><strong>{PHONE}</strong></span>{I['arrow_ur']}</a>
             <a class="contact-item" data-reveal href="mailto:{EMAIL}"><span class="contact-item__icon">{I['mail']}</span><span><small>Email</small><strong>{EMAIL}</strong></span>{I['arrow_ur']}</a>
             <a class="contact-item" data-reveal href="{IG}" target="_blank" rel="noopener"><span class="contact-item__icon">{I['ig']}</span><span><small>Instagram</small><strong>@bincoo.mena</strong></span>{I['arrow_ur']}</a>
@@ -574,12 +581,13 @@ def home():
             <p class="muted">Fill in your details, then send via WhatsApp or email &mdash; your message is prepared automatically.</p>
           </div>
           <div class="form__grid">
+            <div class="field field--full"><label for="f-type">I&rsquo;m interested in <span class="req">*</span></label><select class="select" id="f-type" name="type" required><option value="">Select&hellip;</option><option>Finding where to buy in my country</option><option>Becoming an authorized distributor</option><option>Something else</option></select><span class="field__error">Please choose what you&rsquo;re interested in.</span></div>
             <div class="field"><label for="f-company">Company</label><input class="input" id="f-company" name="company" autocomplete="organization" placeholder="Your company (optional)"></div>
             <div class="field"><label for="f-name">Your name <span class="req">*</span></label><input class="input" id="f-name" name="name" autocomplete="name" required placeholder="Full name"><span class="field__error">Please enter your name.</span></div>
-            <div class="field"><label for="f-type">I&rsquo;m interested in</label><select class="select" id="f-type" name="type"><option value="">Select&hellip;</option><option>Finding where to buy in my country</option><option>Becoming an authorized distributor</option><option>Something else</option></select></div>
             <div class="field"><label for="f-country">Country <span class="req">*</span></label><select class="select" id="f-country" name="country" required><option value="">Select&hellip;</option>{copts}</select><span class="field__error">Please choose your country.</span></div>
-            <div class="field"><label for="f-email">Email <span class="req">*</span></label><input class="input" id="f-email" name="email" type="email" autocomplete="email" required placeholder="name@company.com"><span class="field__error">Please enter a valid email.</span></div>
-            <div class="field"><label for="f-phone">Phone / WhatsApp <span class="req">*</span></label><input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+974 ..."><span class="field__error">Please enter a phone number.</span></div>
+            <div class="field"><label for="f-email">Email</label><input class="input" id="f-email" name="email" type="email" autocomplete="email" data-either="contact" placeholder="name@company.com"><span class="field__error">Please enter a valid email, or a phone number.</span></div>
+            <div class="field"><label for="f-phone">Phone / WhatsApp</label><input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" data-either="contact" placeholder="+974 ..."><span class="field__error">Please enter a phone number, or an email.</span></div>
+            <p class="form__hint field--full">Email or phone &mdash; one is enough. <span class="req">*</span></p>
             <fieldset class="field field--full"><legend>Machines of interest</legend><div class="checks" style="margin-top:8px">{checks}</div></fieldset>
             <div class="field field--full"><label for="f-qty">Estimated quantity</label><input class="input" id="f-qty" name="quantity" placeholder="e.g. 6 &times; Lucid (black), 2 &times; Orbit"></div>
             <div class="field field--full"><label for="f-msg">Message</label><textarea class="textarea" id="f-msg" name="message" placeholder="Tell us about your venue, timeline or any questions."></textarea></div>
@@ -601,6 +609,7 @@ def home():
 # ---------------------------------------------------------------- product pages
 PDP = {
  "lucid": dict(
+    highlight="Built for the <em>espresso bar.</em>",
     desc="Bincoo Lucid smart espresso machine: 3.4\" touch screen and Bluetooth app control, triple pumps with dual instant boilers, 58 mm group head and 3–12 bar pressure profiling. Available through authorized distributors in MENA.",
     lead="A dual-control espresso machine with a 3.4-inch HD touch screen and Bluetooth app, triple pumps and dual instant boilers, a 58&nbsp;mm professional group head and fully adjustable pressure, temperature and flow.",
     thumbs=[("s2-black", "contain", "Lucid in black"), ("s2-white", "contain", "Lucid in white"),
@@ -641,6 +650,7 @@ PDP = {
            ("Colours", "Black &middot; White")],
     recipes=None),
  "orchestra": dict(
+    highlight="Grind to cup, <em>hands-free.</em>",
     desc="Bincoo Orchestra fully automatic smart pour-over coffee machine: built-in 38 mm burr grinder with 80 settings, 4.3\" HD touch screen, custom recipes and multi-stage pouring. Available through authorized distributors in MENA.",
     lead="A fully automatic grind-and-brew pour-over machine. A 38&nbsp;mm six-star steel burr grinds fresh, then multi-stage water flow blooms, pours and drips with barista precision &mdash; controlled from a 4.3-inch HD touch screen.",
     thumbs=[("po-black", "contain", "Orchestra in black"), ("po-white", "contain", "Orchestra in white"),
@@ -678,6 +688,7 @@ PDP = {
            ("Colours", "Black &middot; White")],
     recipes=None),
  "harmony": dict(
+    highlight="Made for <em>high-volume service.</em>",
     desc="Bincoo Harmony triple-head commercial automatic pour-over coffee machine: three brew heads with independent touch screens, PID 80–96 °C, up to 6 pour stages, 48 recipes and 75–90 cups per hour. Available through authorized distributors in MENA.",
     lead="A commercial automatic pour-over machine with three independent brew heads, three colour touch screens and programmable multi-stage pouring &mdash; built for specialty caf&eacute;s, roasteries, hotels, restaurants and high-volume coffee service.",
     thumbs=[("po6-front", "photo", "Harmony front view with three touch screens"), ("po6-angle", "photo", "Harmony from a three-quarter angle"),
@@ -726,6 +737,7 @@ PDP = {
            ("Colours", "Black")],
     recipes=None),
  "orbit": dict(
+    highlight="The hand-pour, <em>automated.</em>",
     desc="Bincoo Orbit automatic pour-over coffee maker: PID heating 40–95 °C, six brewing modes, three professional pour techniques and automatic water supply. Available through authorized distributors in MENA.",
     lead="An automatic pour-over brewer that reproduces professional hand-pour techniques. PID heating from 40&ndash;95&nbsp;&deg;C, six preset brewing modes, a dynamic brewing system and automatic water supply for non-stop service.",
     thumbs=[("cp-black", "contain", "Orbit in black"), ("cp-life-dark", "cover", "Orbit in black on a café counter"),
@@ -798,8 +810,7 @@ def product_page(slug):
         <article class="feature">
           <div class="feature__media{feature_shape(im, k)}" data-reveal="clip">{img(im, p, '', extra='' if 'wide' in feature_shape(im, k) else ' data-parallax="0.1"')}</div>
           <div class="feature__body">
-            <span class="feature__n" data-reveal>0{k+1}</span>
-            <h2 class="h2" data-split>{t}</h2>
+            <h3 class="feature__title" data-split>{t}</h3>
             <p class="lead" data-reveal>{txt}</p>
             <ul class="ticks" data-stagger=".08">{''.join(f'<li data-reveal>{I["tick"]}<span>{x}</span></li>' for x in ticks)}</ul>
           </div>
@@ -811,7 +822,7 @@ def product_page(slug):
         recipes = f'''
     <section class="section--tight">
       <div class="container">
-        <div class="section-head"><span class="eyebrow" data-reveal>Brewing methods</span><h2 data-split>Three techniques, <em>built in.</em></h2></div>
+        <div class="section-head"><h2 data-split>Three techniques, <em>built in.</em></h2></div>
         <div class="table-wrap" data-reveal><table class="recipes"><thead><tr><th>Method</th><th>Default parameters</th><th>How it brews</th><th>Best for</th></tr></thead><tbody>{rows}</tbody></table></div>
       </div>
     </section>'''
@@ -840,8 +851,7 @@ def product_page(slug):
           <div class="gallery__thumbs">{thumbs}</div>
         </div>
         <div class="pdp__info">
-          <span class="eyebrow eyebrow--accent" data-reveal>{pr['cat']}</span>
-          <h1 class="pdp__title" data-split>{pr['title_html']}</h1>
+          <h1 class="pdp__title"><span data-split>{pr['title_html']}</span><span class="pdp__type" data-reveal>{pr['cat']}</span></h1>
           <p class="lead" data-reveal>{d['lead']}</p>
           <div class="pdp__price" data-reveal>
             {f'<small data-price>Retail reference (USD)</small><strong data-price data-price-value>{price_val}</strong>' if price_val else ''}
@@ -860,13 +870,15 @@ def product_page(slug):
             <div>{I['briefcase']}<strong>Direct line</strong>Questions? Our team answers on WhatsApp.</div>
           </div>
           <div class="keyfacts" data-reveal>{keyfacts}</div>
+          <a class="link-arrow pdp__compare" href="../#compare">Compare all four machines {I['arrow']}</a>
         </div>
+        <div class="pdp-bar"><a class="btn btn--wa btn--block" href="https://wa.me/{WA}" data-quote-wa>{I['wa']} Ask on WhatsApp</a></div>
       </section>
     </div>
 
     <section class="section section--alt">
       <div class="container">
-        <div class="section-head section-head--center"><span class="eyebrow" data-reveal>Highlights</span><h2 data-split>Designed to <em>impress.</em> Built to <em>perform.</em></h2></div>
+        <div class="section-head section-head--center"><h2 data-split>{d['highlight']}</h2></div>
         <div class="features">{feats}
         </div>
       </div>
@@ -875,10 +887,9 @@ def product_page(slug):
     <section class="section" id="specs">
       <div class="container specs">
         <div class="section-head" style="margin-bottom:0">
-          <span class="eyebrow" data-reveal>Specifications</span>
           <h2 data-split>Every <em>detail.</em></h2>
           <p class="lead" data-reveal>Technical data as published by Bincoo. Your distributor can confirm the requirements for your market.</p>
-          <div data-reveal><a class="btn" href="#" data-wa="{pr['full']}">{I['wa']} Ask about this machine</a></div>
+          <div data-reveal><a class="btn btn--wa" href="#" data-wa="{pr['full']}">{I['wa']} Ask about this machine</a></div>
         </div>
         <div class="table-wrap" data-reveal><table class="spec-table"><tbody>{specs}</tbody></table></div>
       </div>
@@ -886,7 +897,7 @@ def product_page(slug):
 
     <section class="section section--alt">
       <div class="container">
-        <div class="section-head"><span class="eyebrow" data-reveal>Also in the collection</span><h2 data-split>Complete your <em>line-up.</em></h2></div>
+        <div class="section-head"><h2 data-split>Complete your <em>line-up.</em></h2></div>
         <div class="products-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))" data-stagger=".12">{related}</div>
       </div>
     </section>

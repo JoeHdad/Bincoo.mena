@@ -22,18 +22,18 @@ const CONFIG = {
   /* ---------- Prices toggle ---------- */
   if (!CONFIG.showPrices) $$(".price, [data-price]").forEach((el) => el.remove());
 
-  /* ---------- Preloader ---------- */
+  /* ---------- Preloader (home page only, first visit per session, short) ---------- */
   const finishLoading = () => {
     if (root.classList.contains("is-loaded")) return;
     root.classList.add("is-loaded");
     try { sessionStorage.setItem("bm-visited", "1"); } catch (e) {}
     setTimeout(() => { const p = $(".preloader"); if (p) p.remove(); }, 1000);
   };
-  if (root.classList.contains("skip-preloader")) {
+  if (!$(".preloader") || root.classList.contains("skip-preloader")) {
     finishLoading();
   } else {
-    window.addEventListener("load", () => setTimeout(finishLoading, 450));
-    setTimeout(finishLoading, 2600); // never block on a slow asset
+    window.addEventListener("load", () => setTimeout(finishLoading, 150));
+    setTimeout(finishLoading, 900); // never hold the page behind a slow asset
   }
 
   /* ---------- Theme toggle ---------- */
@@ -52,27 +52,21 @@ const CONFIG = {
     btn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"))
   );
 
-  /* ---------- Header, progress bar, floating button ---------- */
+  /* ---------- Header ---------- */
   const header = $(".header");
-  const bar = $(".progress span");
-  const fab = $(".fab");
   let lastY = window.scrollY;
   let ticking = false;
 
   const onScroll = () => {
     const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
     if (header) {
       header.classList.toggle("is-scrolled", y > 10);
       const menuOpen = root.classList.contains("menu-open");
       header.classList.toggle("is-hidden", !menuOpen && y > 400 && y > lastY + 4);
       if (y < lastY - 4) header.classList.remove("is-hidden");
     }
-    if (bar) bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-    if (fab) fab.classList.toggle("is-visible", y > 600);
     lastY = y;
     parallax();
-    hscroll();
     ticking = false;
   };
   window.addEventListener("scroll", () => {
@@ -191,6 +185,14 @@ const CONFIG = {
   // The hero animates on page load, not on scroll
   $$(".hero [data-split]").forEach((el) => el.classList.add("is-in"));
   if ("IntersectionObserver" in window && !reduceMotion) {
+    // Content is visible by default; it is only hidden for the reveal once this script runs.
+    // Whatever is already on screen is shown at once so nothing flickers away.
+    const vh = window.innerHeight;
+    revealTargets.forEach((el) => {
+      const r = (el.dataset.reveal === "clip" ? el.parentElement : el).getBoundingClientRect();
+      if (r.top < vh * 0.9 && r.bottom > 0) el.classList.add("is-in");
+    });
+    root.classList.add("reveal-ready");
     // A fully clipped element never reports as intersecting, so clip reveals watch their parent
     const watched = new Map();
     const io = new IntersectionObserver((entries) => {
@@ -247,30 +249,14 @@ const CONFIG = {
     });
   }
 
-  /* ---------- Pinned horizontal gallery ---------- */
-  const hs = $(".hscroll");
-  const hsTrack = hs ? $(".hscroll__track", hs) : null;
-  let hsActive = false;
-  const setupHscroll = () => {
-    if (!hs || !hsTrack) return;
-    hsActive = !reduceMotion && window.innerWidth > 900;
-    hs.classList.toggle("hscroll--static", !hsActive);
-    if (!hsActive) { hs.style.height = ""; hsTrack.style.transform = ""; return; }
-    const distance = hsTrack.scrollWidth - window.innerWidth;
-    hs.style.height = `${window.innerHeight + Math.max(0, distance)}px`;
-    hscroll();
-  };
-  function hscroll() {
-    if (!hsActive) return;
-    const r = hs.getBoundingClientRect();
-    const distance = hsTrack.scrollWidth - window.innerWidth;
-    const p = Math.min(1, Math.max(0, -r.top / (r.height - window.innerHeight)));
-    hsTrack.style.transform = `translate3d(${(-p * distance).toFixed(1)}px, 0, 0)`;
-  }
-  setupHscroll();
   let resizeTimer;
-  window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { setupHscroll(); parallax(); }, 150); });
-  window.addEventListener("load", setupHscroll);
+  window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(parallax, 150); });
+
+  /* ---------- Chat launcher over the dark footer ---------- */
+  const footer = $(".footer");
+  if (footer && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => root.classList.toggle("footer-in-view", e.isIntersecting), { rootMargin: "0px 0px -80px 0px" }).observe(footer);
+  }
 
   /* ---------- FAQ: smooth accordion ---------- */
   $$(".faq details").forEach((d) => {
@@ -377,6 +363,21 @@ const CONFIG = {
     }
     updateQuote();
 
+    // Phones: a WhatsApp bar slides up once the main buttons have scrolled above the screen.
+    // Read from the scroll position, not an observer: a fast fling can jump straight past them.
+    const ctas = $(".pdp__ctas", pdp);
+    if (ctas && $(".pdp-bar", pdp)) {
+      let barTick = false;
+      const updateBar = () => {
+        root.classList.toggle("has-pdp-bar", ctas.getBoundingClientRect().bottom < 0);
+        barTick = false;
+      };
+      window.addEventListener("scroll", () => {
+        if (!barTick) { requestAnimationFrame(updateBar); barTick = true; }
+      }, { passive: true });
+      updateBar();
+    }
+
     // Lightbox
     const lb = $(".lightbox");
     if (lb) {
@@ -420,6 +421,9 @@ const CONFIG = {
 
     const status = $(".form__status", form);
     const required = $$("[required]", form);
+    // Email and phone: at least one, and whichever is filled must be valid
+    const either = $$('[data-either="contact"]', form);
+    const eitherOk = () => either.some((i) => i.value.trim() !== "") && either.every((i) => i.value.trim() === "" || i.checkValidity());
     const validate = () => {
       let ok = true;
       required.forEach((input) => {
@@ -428,11 +432,19 @@ const CONFIG = {
         field.classList.toggle("is-invalid", !valid);
         if (!valid && ok) { input.focus(); ok = false; }
       });
+      if (either.length) {
+        const good = eitherOk();
+        either.forEach((i) => i.closest(".field").classList.toggle("is-invalid", !good && (i.value.trim() === "" || !i.checkValidity())));
+        if (!good && ok) { (either.find((i) => i.value.trim() !== "" && !i.checkValidity()) || either[0]).focus(); ok = false; }
+      }
       return ok;
     };
-    required.forEach((input) => input.addEventListener("input", () => {
+    [...required, ...either].forEach((input) => input.addEventListener("input", () => {
       const field = input.closest(".field");
-      if (field.classList.contains("is-invalid") && input.checkValidity()) field.classList.remove("is-invalid");
+      if (!field.classList.contains("is-invalid")) return;
+      if (input.dataset.either ? eitherOk() : input.checkValidity()) {
+        (input.dataset.either ? either : [input]).forEach((i) => i.closest(".field").classList.remove("is-invalid"));
+      }
     }));
 
     const compose = () => {
@@ -445,8 +457,8 @@ const CONFIG = {
         `Name: ${f.get("name")}`,
         `Interested in: ${f.get("type") || "—"}`,
         `Country: ${f.get("country")}`,
-        `Email: ${f.get("email")}`,
-        `Phone: ${f.get("phone")}`,
+        `Email: ${f.get("email") || "—"}`,
+        `Phone: ${f.get("phone") || "—"}`,
         "",
         `Products of interest: ${products.length ? products.join(", ") : "Not specified"}`,
         `Estimated quantity: ${f.get("quantity") || "—"}`,

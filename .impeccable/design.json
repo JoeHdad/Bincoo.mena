@@ -1,0 +1,261 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-12T15:29:50+00:00",
+ "title": "Design System: Bincoo MENA",
+ "extensions": {
+  "colorMeta": {
+   "bincoo-crimson": {
+    "role": "primary",
+    "displayName": "Bincoo Crimson",
+    "canonical": "#E51F4D",
+    "tonalRamp": [
+     "#3d0816",
+     "#6b0f27",
+     "#9a1638",
+     "#c71c46",
+     "#e51f4d",
+     "#ee6283",
+     "#f5a3b6",
+     "#fbe0e7"
+    ]
+   },
+   "espresso-ink": {
+    "role": "neutral",
+    "displayName": "Espresso Ink",
+    "canonical": "#15130F",
+    "tonalRamp": [
+     "#15130f",
+     "#26231d",
+     "#39352e",
+     "#55504a",
+     "#6e675c",
+     "#a0988b",
+     "#d9d2c6",
+     "#f4f0e8"
+    ]
+   },
+   "roastery-ivory": {
+    "role": "neutral",
+    "displayName": "Roastery Ivory",
+    "canonical": "#F5F2EC",
+    "tonalRamp": [
+     "#2b2925",
+     "#55514a",
+     "#807a70",
+     "#aaa497",
+     "#d3cdc2",
+     "#ece7de",
+     "#f5f2ec",
+     "#fbfaf7"
+    ]
+   },
+   "studio-tile": {
+    "role": "neutral",
+    "displayName": "Studio Tile",
+    "canonical": "#F2EFEA"
+   },
+   "whatsapp-green": {
+    "role": "functional",
+    "displayName": "WhatsApp Green",
+    "canonical": "#1A7F45",
+    "tonalRamp": [
+     "#0b2e19",
+     "#114a29",
+     "#156b3a",
+     "#1a7f45",
+     "#2a9a5a",
+     "#5bbd85",
+     "#a3dcb9",
+     "#e3f4ea"
+    ]
+   },
+   "bincoo-crimson-text": {
+    "role": "primary",
+    "displayName": "Crimson Text",
+    "canonical": "#C8173F"
+   }
+  },
+  "typographyMeta": {
+   "display": {
+    "displayName": "Display",
+    "purpose": "Hero headline only."
+   },
+   "headline": {
+    "displayName": "Headline",
+    "purpose": "Section titles with one italic accent phrase."
+   },
+   "title": {
+    "displayName": "Title",
+    "purpose": "Card and feature titles."
+   },
+   "lead": {
+    "displayName": "Lead",
+    "purpose": "Intro paragraphs."
+   },
+   "body": {
+    "displayName": "Body",
+    "purpose": "Running text."
+   },
+   "label": {
+    "displayName": "Eyebrow / Label",
+    "purpose": "Uppercase section eyebrows and field labels."
+   }
+  },
+  "shadows": [
+   {
+    "name": "shadow-sm",
+    "value": "0 1px 2px rgba(21,19,15,.06), 0 2px 8px rgba(21,19,15,.05)",
+    "purpose": "Small hover lift on contact rows."
+   },
+   {
+    "name": "shadow-lg",
+    "value": "0 30px 80px -30px rgba(21,19,15,.28), 0 12px 30px -18px rgba(21,19,15,.18)",
+    "purpose": "Hover on cards, hero tile, inquiry form, chat panel."
+   },
+   {
+    "name": "crimson-glow",
+    "value": "0 14px 30px -12px rgba(229,31,77,.55)",
+    "purpose": "Primary button hover only."
+   }
+  ],
+  "motion": [
+   {
+    "name": "ease",
+    "value": "cubic-bezier(.22, .61, .36, 1)",
+    "purpose": "Fades and colour transitions."
+   },
+   {
+    "name": "ease-out",
+    "value": "cubic-bezier(.16, 1, .3, 1)",
+    "purpose": "Reveals, lifts and slides."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "wide",
+    "value": "1240px"
+   },
+   {
+    "name": "nav",
+    "value": "1100px"
+   },
+   {
+    "name": "stack",
+    "value": "900px"
+   },
+   {
+    "name": "phone",
+    "value": "600px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Primary Button",
+   "kind": "button",
+   "refersTo": "button-primary",
+   "description": "Main call to action; crimson layer slides up on hover.",
+   "html": "<button class=\"ds-btn\">View details</button>",
+   "css": ".ds-btn{position:relative;overflow:hidden;isolation:isolate;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:#15130F;color:#F5F2EC;font:600 .95rem Manrope,system-ui,sans-serif;cursor:pointer;transition:color .3s,box-shadow .4s}.ds-btn::before{content:'';position:absolute;inset:0;z-index:-1;background:#E51F4D;transform:translateY(101%);transition:transform .55s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{color:#fff;box-shadow:0 14px 30px -12px rgba(229,31,77,.55)}.ds-btn:hover::before{transform:none}.ds-btn:focus-visible{outline:2px solid #E51F4D;outline-offset:3px}.ds-btn:active{transform:scale(.98)}"
+  },
+  {
+   "name": "Ghost Button",
+   "kind": "button",
+   "refersTo": "button-ghost",
+   "description": "Secondary action with a hairline ring.",
+   "html": "<button class=\"ds-btn-ghost\">Request trade pricing</button>",
+   "css": ".ds-btn-ghost{min-height:52px;padding:0 26px;border:0;border-radius:999px;background:transparent;color:#15130F;box-shadow:inset 0 0 0 1px rgba(21,19,15,.22);font:600 .95rem Manrope,system-ui,sans-serif;cursor:pointer;transition:box-shadow .4s}.ds-btn-ghost:hover{box-shadow:inset 0 0 0 1px #15130F}.ds-btn-ghost:focus-visible{outline:2px solid #E51F4D;outline-offset:3px}.ds-btn-ghost:active{transform:scale(.98)}"
+  },
+  {
+   "name": "WhatsApp Button",
+   "kind": "button",
+   "refersTo": "button-whatsapp",
+   "description": "Opens a prefilled WhatsApp chat.",
+   "html": "<button class=\"ds-btn-wa\">WhatsApp us</button>",
+   "css": ".ds-btn-wa{min-height:52px;padding:0 26px;border:0;border-radius:999px;background:#1A7F45;color:#fff;font:600 .95rem Manrope,system-ui,sans-serif;cursor:pointer;transition:background .3s}.ds-btn-wa:hover{background:#156B3A}.ds-btn-wa:focus-visible{outline:2px solid #E51F4D;outline-offset:3px}.ds-btn-wa:active{transform:scale(.98)}"
+  },
+  {
+   "name": "Input",
+   "kind": "input",
+   "refersTo": "input",
+   "description": "Form field with crimson-tinted focus halo.",
+   "html": "<input class=\"ds-input\" placeholder=\"Your company\">",
+   "css": ".ds-input{width:100%;min-height:52px;padding:14px 16px;border-radius:12px;border:1px solid rgba(21,19,15,.12);background:#FAF8F4;color:#15130F;font:400 1rem Manrope,system-ui,sans-serif;transition:border-color .3s,box-shadow .3s}.ds-input:hover{border-color:rgba(21,19,15,.22)}.ds-input:focus-visible{outline:none;border-color:#15130F;box-shadow:0 0 0 4px rgba(229,31,77,.18);background:#fff}"
+  },
+  {
+   "name": "Option Pill",
+   "kind": "chip",
+   "refersTo": "option-pill",
+   "description": "Colour/configuration selector on product pages.",
+   "html": "<button class=\"ds-pill\" aria-pressed=\"true\"><span class=\"ds-sw\"></span>Black</button>",
+   "css": ".ds-pill{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 12px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px rgba(21,19,15,.22);font:600 .92rem Manrope,system-ui,sans-serif;color:#15130F;cursor:pointer}.ds-pill:hover{box-shadow:inset 0 0 0 1px #15130F}.ds-pill[aria-pressed=true]{box-shadow:inset 0 0 0 2px #15130F;background:#fff}.ds-pill:focus-visible{outline:2px solid #E51F4D;outline-offset:3px}.ds-pill:active{transform:scale(.98)}.ds-sw{width:22px;height:22px;border-radius:50%;background:#1a1a1a}"
+  },
+  {
+   "name": "Product Card",
+   "kind": "card",
+   "refersTo": "product-card",
+   "description": "Machine on a studio tile with name, reference price and actions.",
+   "html": "<article class=\"ds-card\"><div class=\"ds-tile\"></div><div class=\"ds-body\"><small>Smart Espresso Machine</small><h3>Lucid</h3><p>Dual-control espresso with a 3.4″ touch screen.</p></div></article>",
+   "css": ".ds-card{width:300px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px rgba(21,19,15,.12);overflow:hidden;transition:transform .7s cubic-bezier(.16,1,.3,1),box-shadow .7s}.ds-card:hover{transform:translateY(-8px);box-shadow:0 0 0 1px rgba(21,19,15,.12),0 30px 80px -30px rgba(21,19,15,.28)}.ds-tile{aspect-ratio:1;background:#F2EFEA}.ds-body{padding:22px 24px 26px;display:grid;gap:8px;font-family:Manrope,system-ui,sans-serif}.ds-body small{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#6E675C}.ds-body h3{margin:0;font:400 1.75rem Fraunces,serif;color:#15130F}.ds-body p{margin:0;color:#6E675C;font-size:.95rem}"
+  }
+ ],
+ "narrative": {
+  "northStar": "Open decision (candidates: The Showroom Counter, The Specialty Bar, The Trade Catalogue)",
+  "overview": "**Creative North Star: open decision.** The client has not chosen a named metaphor yet. Candidates offered: \"The Showroom Counter\", \"The Specialty Bar\", \"The Trade Catalogue\". Until one is chosen, the confirmed mood below is the bar every change is measured against.\n\nThe site should feel **premium and calm**: a quiet editorial frame in warm ivory and espresso black, with the machines as the subject. A variable serif (Fraunces) carries headlines with an italic accent word, a clean geometric sans (Manrope) carries everything else, and Bincoo crimson is used sparingly as the one active color. Product photos sit on light \"studio tiles\" in both themes, so a machine always looks like it is on a showroom counter. Motion is slow, eased and reveal-based, never bouncy.\n\nConfirmed rejections: it must never look like a **discount or deals store** (sale badges, countdowns, loud price callouts), a **SaaS product site** (purple–blue gradients, icon-tile grids, glassy dashboards) or a **neon tech aesthetic** (black with glowing accents, gamer energy).",
+  "keyCharacteristics": [
+   "Warm ivory light theme and deep roast dark theme, switched by a toggle and remembered.",
+   "Serif display headlines with one italic accent phrase; sans body text.",
+   "Products on light studio tiles with `mix-blend-mode: multiply`, in both themes.",
+   "One accent color (Bincoo crimson); WhatsApp green only on WhatsApp actions.",
+   "No small labels or decorative numerals above headings; context follows the heading.",
+   "Generous section spacing and quiet motion: the hero slider and scroll reveals only, with reduced-motion support."
+  ],
+  "rules": [
+   {
+    "name": "The One Accent Rule",
+    "body": "Crimson is the only chromatic accent in the interface. If a second color starts to carry meaning, it is wrong.",
+    "section": "colors"
+   },
+   {
+    "name": "The Studio Tile Rule",
+    "body": "Product cutouts always sit on Studio Tile with `mix-blend-mode: multiply`, in light and dark themes alike. Never place a white-background cutout directly on a dark surface.",
+    "section": "colors"
+   },
+   {
+    "name": "The One Italic Rule",
+    "body": "A headline gets at most one italic accent phrase. Two italics in one line flatten the hierarchy.",
+    "section": "typography"
+   },
+   {
+    "name": "The No Kicker Rule",
+    "body": "No eyebrow label or decorative numeral sits above a heading. Context goes after the heading (the machine type under a product title, the category under a card name) or into the copy. Numbers appear only where they carry a real sequence, as in \"How it works\".",
+    "section": "typography"
+   },
+   {
+    "name": "The 12px Floor",
+    "body": "No text below 0.75rem (12px), including tags, labels and footer headings.",
+    "section": "typography"
+   }
+  ],
+  "dos": [
+   "**Do** keep crimson (#E51F4D / #F0365F) as the only accent and use it in small doses.",
+   "**Do** put every product cutout on Studio Tile (#F2EFEA) with `mix-blend-mode: multiply`, in both themes.",
+   "**Do** write headlines in Fraunces with at most one italic accent phrase.",
+   "**Do** use logical CSS properties (`margin-inline`, `padding-inline-start`, `inset-inline`) so the planned Arabic version can flip to right-to-left.",
+   "**Do** keep motion slow and eased (`cubic-bezier(.16, 1, .3, 1)`), limited to the hero slider and scroll reveals, and disabled under `prefers-reduced-motion`.",
+   "**Do** keep content visible by default: reveals hide content only after the script has taken charge (`.reveal-ready`), and the hero and preloader have CSS fail-safes.",
+   "**Do** use `--accent-text` for any crimson text and `--wa` for every WhatsApp action.",
+   "**Do** check every change in both the light and dark themes."
+  ],
+  "donts": [
+   "**Don't** add sale badges, countdown timers, strikethrough prices or \"limited offer\" language; the site must never read as a deals store.",
+   "**Don't** use purple–blue gradients, icon-tile feature grids or glassy dashboard cards (SaaS look).",
+   "**Don't** use neon glows, black-with-glow accents or gamer styling (the distributor banner is a flat panel).",
+   "**Don't** add marquees, floating or spinning ornaments, pulsing dots, scroll progress bars or scroll-jacking galleries; the brief is premium and calm.",
+   "**Don't** put eyebrow labels or decorative numerals above headings.",
+   "**Don't** invent testimonials, partner logos, distributor names or warranty claims.",
+   "**Don't** use photos of people where a product photo will do.",
+   "**Don't** hand-edit generated HTML; change `tools/build.py` and rebuild."
+  ]
+ }
+}

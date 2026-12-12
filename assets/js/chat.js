@@ -134,6 +134,9 @@
     default: "Sorry, something went wrong. Please try again, or reach us on WhatsApp."
   };
 
+  const offerWhatsApp = (text) =>
+    actions(`<a class="bmc-btn bmc-btn--wa" href="${waLink("Hello Bincoo MENA team, " + text)}" target="_blank" rel="noopener">${ICONS.wa} WhatsApp us</a>`);
+
   const send = async (text) => {
     text = text.trim();
     if (!text || busy) return;
@@ -156,7 +159,7 @@
         state.messages.pop(); // let the visitor resend the same question
         save();
         bubble("assistant", errorText[data.error] || errorText.default, "bmc-msg--error");
-        actions(`<a class="bmc-btn bmc-btn--wa" href="${waLink("Hello Bincoo MENA team, " + text)}" target="_blank" rel="noopener">${ICONS.wa} WhatsApp us</a>`);
+        offerWhatsApp(text);
       } else {
         state.messages.push({ role: "assistant", content: data.reply });
         save();
@@ -164,10 +167,12 @@
         if (data.contact) offerContact();
       }
     } catch (e) {
+      // Network failure: same fallback as a server error, so the visitor is never stuck
       dots.remove();
       state.messages.pop();
       save();
       bubble("assistant", errorText.default, "bmc-msg--error");
+      offerWhatsApp(text);
     } finally {
       busy = false;
       form.classList.remove("is-busy");
