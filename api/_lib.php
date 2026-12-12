@@ -18,9 +18,10 @@ function bm_config()
     }
     $defaults = array(
         'openrouter_key' => '',
-        // Gemini 2.5 Flash (low cost, needs OpenRouter credits), then a free model if it fails.
+        // Gemini 3.5 Flash-Lite (low cost, needs OpenRouter credits), then Gemini 3.7 Flash,
+        // then a free model as a last resort. Gemini 2.5 Flash was retired (no providers left).
         // Avoid 'openrouter/free': it can route to classifier or reasoning-dump models.
-        'models'         => array('google/gemini-2.5-flash', 'google/gemma-4-31b-it:free'),
+        'models'         => array('google/gemini-3.5-flash-lite', 'google/gemini-3.7-flash', 'google/gemma-4-31b-it:free'),
         'lead_email'     => 'bincoo@kuvani.com',
         'from_email'     => 'noreply@bincoo-mena.com',
         'allowed_hosts'  => array('bincoo-mena.com', 'www.bincoo-mena.com'),

@@ -55,10 +55,12 @@ $payload = array(
     'model'       => $config['models'][0],
     'models'      => array_values($config['models']),
     'messages'    => array_merge(array(array('role' => 'system', 'content' => $system)), $messages),
-    'max_tokens'  => 700,
+    // Room for a short reply plus the little thinking Gemini 3.x still does at low effort.
+    'max_tokens'  => 1200,
     'temperature' => 0.3,
-    // No hidden "thinking": faster, cheaper replies, and nothing leaks into the reply text.
-    'reasoning'   => array('enabled' => false, 'exclude' => true),
+    // Minimal hidden "thinking" (Gemini 3.x can't switch it fully off): fast, cheap replies,
+    // and the reasoning itself is excluded so nothing leaks into the reply text.
+    'reasoning'   => array('effort' => 'low', 'exclude' => true),
 );
 
 $ch = curl_init('https://openrouter.ai/api/v1/chat/completions');
