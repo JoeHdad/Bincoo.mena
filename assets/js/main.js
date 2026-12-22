@@ -360,6 +360,13 @@ const CONFIG = {
       const full = parts ? `${productName} (${parts})` : productName;
       $$("[data-quote-wa]", pdp).forEach((a) => { a.href = waLink(quoteText(full)); a.target = "_blank"; a.rel = "noopener"; });
       $$("[data-quote-mail]", pdp).forEach((a) => { a.href = mailLink(`Enquiry — ${full}`, quoteText(full)); });
+      // Buy now: point the cart link at the WooCommerce variation for the chosen colour
+      $$("[data-buy]", pdp).forEach((a) => {
+        let ids = {};
+        try { ids = JSON.parse(a.dataset.buy); } catch (e) {}
+        const id = ids[state.color];
+        if (id) a.href = a.href.replace(/add-to-cart=\d+/, `add-to-cart=${id}`);
+      });
     }
     updateQuote();
 

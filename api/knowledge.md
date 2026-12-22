@@ -142,15 +142,15 @@
 
 ## Frequently asked questions
 - Q: Can individuals buy from Bincoo MENA?
-  A: No. Bincoo MENA operates exclusively through authorized distributors. We do not sell directly to individuals or end customers. All purchases should be made through our official distributors in each market.
+  A: Yes. The Lucid, Orchestra and Orbit can be ordered online from their product pages and shipped to any country. Delivery is free in Qatar; for other countries, our team confirms the shipping cost after your order. You can also buy through the authorized distributor in your market — contact us and we’ll connect you.
 - Q: How do I get pricing?
-  A: Prices on this site are retail references in USD. Final pricing is set by the authorized distributor in your market — contact us and we’ll connect you.
+  A: Prices on this site are in USD, and online orders are charged the price shown. Authorized distributors set their own pricing in their markets — contact us and we’ll connect you.
 - Q: Which countries do you cover?
   A: Bincoo MENA covers the Middle East & North Africa. Tell us your country and we’ll point you to the authorized distributor there, or talk about distribution if there isn’t one yet.
 - Q: How can I become an authorized distributor?
   A: Contact us with your company details and the market you cover. Distributor terms, including minimum orders, depend on the product and the market, and our team will walk you through them.
 - Q: Are there shipping fees?
-  A: There is no online checkout on this site, so no shipping fees are charged here. Delivery is arranged by the authorized distributor in your market.
+  A: Online orders are delivered free within Qatar. For other countries, our team confirms the shipping cost after your order. When you buy through a distributor, delivery is arranged by the distributor.
 - Q: Which versions are available?
   A: The Lucid, Orchestra and Orbit come in black or white. The Harmony commercial machine comes in black.
 - Q: What power supply do the machines use?

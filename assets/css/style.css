@@ -371,7 +371,7 @@ html:not(.js) .preloader { display: none; }
   display: grid; place-items: center;
 }
 .hero__badge svg.ring { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); }
-.hero__badge svg.ring text { font-size: 7.4px; letter-spacing: 0; text-transform: uppercase; font-family: var(--font-sans); font-weight: 700; fill: currentColor; }
+.hero__badge svg.ring text { font-size: 6.6px; letter-spacing: 0; text-transform: uppercase; font-family: var(--font-sans); font-weight: 700; fill: currentColor; }
 .hero__badge .logo-kuvani { width: 54px; color: var(--bg); }
 
 .scroll-cue { display: inline-flex; align-items: center; gap: 12px; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 44px; }
@@ -646,6 +646,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .pill small { color: var(--muted); font-weight: 500; }
 .pdp__ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .pdp__ctas .btn--wa { grid-column: 1 / -1; min-height: 58px; font-size: 1rem; }
+.pdp__ctas .btn--buy { grid-column: 1 / -1; min-height: 58px; font-size: 1rem; }
 .assure { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .assure div { padding: 16px; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); display: grid; gap: 8px; font-size: .84rem; color: var(--muted); line-height: 1.4; }
 .assure svg { width: 22px; height: 22px; color: var(--ink); }
@@ -767,6 +768,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   .footer__cta-actions { justify-content: start; }
   /* Product pages: a WhatsApp bar slides up once the main buttons scroll away */
   .pdp-bar { display: block; position: fixed; inset-inline: 12px; bottom: 12px; z-index: 1001; transform: translateY(140%); visibility: hidden; transition: transform .5s var(--ease-out), visibility 0s .5s; }
+  .pdp-bar--buy.pdp-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .pdp-bar .btn { min-height: 54px; box-shadow: var(--shadow-lg); }
   .has-pdp-bar .pdp-bar { transform: none; visibility: visible; transition-delay: 0s; }
   .has-pdp-bar .bmc { bottom: 84px; }

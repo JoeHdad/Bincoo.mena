@@ -192,7 +192,7 @@ A fixed film-grain overlay (opacity 0.035 light, 0.05 dark) adds a faint tactile
 
 - Radii: 10px small, 18px for cards and rows, 28px for large tiles, cards and the form, 12px for inputs and thumbnails, fully round (999px) for buttons, pills and chips.
 - Borders are drawn as inset box-shadows (1px hairlines), not CSS borders, so hover states can thicken them without layout shift.
-- Circular marks: the rotating "Exclusive by KUVANI" badge, the WhatsApp floating button and the chat avatar.
+- Circular marks: the "Exclusively through KUVANI" badge, the WhatsApp floating button and the chat avatar.
 
 ## Components
 

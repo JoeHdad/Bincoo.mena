@@ -67,6 +67,9 @@ PRODUCTS = [
 ]
 BY_SLUG = {p["slug"]: p for p in PRODUCTS}
 
+# WooCommerce variation ids in /shop/, per colour (the first is the default). Harmony is quote-only.
+SHOP = {"lucid": {"Black": 21, "White": 23}, "orchestra": {"Black": 25, "White": 27}, "orbit": {"Black": 29, "White": 31}}
+
 
 HERO = [
  dict(slug="lucid", name="Lucid", logo="lucid.svg", image="s2-black", alt="Bincoo Lucid smart espresso machine in black",
@@ -79,11 +82,11 @@ HERO = [
       chips=[(I["screen"], "3 heads &middot; 3 touch screens"), ("90", "cups per hour"), (I["gauge"], "PID 80&ndash;96 &deg;C")]),
 ]
 
-FAQS = [("Can individuals buy from Bincoo MENA?", "No. Bincoo MENA operates exclusively through authorized distributors. We do not sell directly to individuals or end customers. All purchases should be made through our official distributors in each market."),
-        ("How do I get pricing?", "Prices on this site are retail references in USD. Final pricing is set by the authorized distributor in your market &mdash; contact us and we&rsquo;ll connect you."),
+FAQS = [("Can individuals buy from Bincoo MENA?", "Yes. The Lucid, Orchestra and Orbit can be ordered online from their product pages and shipped to any country. Delivery is free in Qatar; for other countries, our team confirms the shipping cost after your order. You can also buy through the authorized distributor in your market &mdash; contact us and we&rsquo;ll connect you."),
+        ("How do I get pricing?", "Prices on this site are in USD, and online orders are charged the price shown. Authorized distributors set their own pricing in their markets &mdash; contact us and we&rsquo;ll connect you."),
         ("Which countries do you cover?", "Bincoo MENA covers the Middle East &amp; North Africa. Tell us your country and we&rsquo;ll point you to the authorized distributor there, or talk about distribution if there isn&rsquo;t one yet."),
         ("How can I become an authorized distributor?", "Contact us with your company details and the market you cover. Distributor terms, including minimum orders, depend on the product and the market, and our team will walk you through them."),
-        ("Are there shipping fees?", "There is no online checkout on this site, so no shipping fees are charged here. Delivery is arranged by the authorized distributor in your market."),
+        ("Are there shipping fees?", "Online orders are delivered free within Qatar. For other countries, our team confirms the shipping cost after your order. When you buy through a distributor, delivery is arranged by the distributor."),
         ("Which versions are available?", "The Lucid, Orchestra and Orbit come in black or white. The Harmony commercial machine comes in black."),
         ("What power supply do the machines use?", "The Lucid and Orchestra run on 220&nbsp;V / 50&nbsp;Hz. The Harmony needs 220&ndash;240&nbsp;V, 50&ndash;60&nbsp;Hz on a dedicated 16&nbsp;A circuit (3400&nbsp;W). Your distributor can confirm the requirements for your market.")]
 
@@ -184,7 +187,7 @@ def header(p="", home=True):
     preloader = f'''<div class="preloader" aria-hidden="true">
     <div class="preloader__inner">
       {bincoo(p=p)}
-      <div class="preloader__by">Exclusive by {kuvani(p=p)}</div>
+      <div class="preloader__by">Exclusively through {kuvani(p=p)}</div>
     </div>
   </div>''' if home else ""
     return f'''
@@ -195,9 +198,9 @@ def header(p="", home=True):
   <div class="topbar">
     <div class="container">
       <span class="topbar__dot"></span>
-      <span>Official Bincoo in MENA <span class="topbar__long">&middot; Sold through authorized distributors</span></span>
+      <span>Official Bincoo MENA <span class="topbar__long">&middot; Sold through authorized distributors</span></span>
       <span aria-hidden="true">&middot;</span>
-      <span style="display:inline-flex;align-items:center;gap:8px">Exclusive by {kuvani(p=p)}</span>
+      <span style="display:inline-flex;align-items:center;gap:8px">Exclusively through {kuvani(p=p)}</span>
     </div>
   </div>
 
@@ -225,7 +228,7 @@ def header(p="", home=True):
     <div class="mobile-menu__foot">
       <a href="https://wa.me/{WA}">WhatsApp &middot; {PHONE}</a>
       <a href="mailto:{EMAIL}">{EMAIL}</a>
-      <span>Exclusive by KUVANI &middot; Authorized distributors</span>
+      <span>Exclusively through KUVANI &middot; Authorized distributors</span>
     </div>
   </div>
 '''
@@ -381,12 +384,12 @@ def home():
 
     jsonld = {"@context": "https://schema.org", "@type": "Organization", "name": "Bincoo MENA", "url": DOMAIN + "/",
               "logo": DOMAIN + "/assets/img/brand/bincoo-color.svg", "email": EMAIL, "telephone": PHONE,
-              "description": "Official Bincoo distributor for the Middle East & North Africa, exclusive by KUVANI. Sold through authorized distributors.",
+              "description": "Official Bincoo distributor for the Middle East & North Africa, exclusively through KUVANI. Sold through authorized distributors.",
               "sameAs": [IG], "areaServed": "Middle East and North Africa",
               "parentOrganization": {"@type": "Organization", "name": "KUVANI"}}
 
-    html = head("Bincoo MENA — Official Bincoo Smart Coffee Machines | Exclusive by KUVANI",
-                "The official home of Bincoo in the Middle East & North Africa, exclusive by KUVANI. Smart espresso and pour-over machines, available through authorized distributors.",
+    html = head("Bincoo MENA — Official Bincoo Smart Coffee Machines | Exclusively through KUVANI",
+                "The official home of Bincoo in the Middle East & North Africa, exclusively through KUVANI. Smart espresso and pour-over machines, available through authorized distributors.",
                 "", p, jsonld=jsonld)
     html += header(p, True)
     html += f'''
@@ -415,8 +418,8 @@ def home():
           </div>
           {chips}
           <div class="hero__nav" aria-label="Featured machines">{dots}</div>
-          <div class="hero__badge" aria-label="Exclusive by KUVANI">
-            <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring-path" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#ring-path" textLength="236" lengthAdjust="spacing">Exclusive by Kuvani &middot; Official Bincoo &middot;</textPath></text></svg>
+          <div class="hero__badge" aria-label="Exclusively through KUVANI">
+            <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring-path" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#ring-path" textLength="236" lengthAdjust="spacing">Exclusively through Kuvani &middot; Official Bincoo &middot;</textPath></text></svg>
             {kuvani(p=p)}
           </div>
         </div>
@@ -510,8 +513,8 @@ def home():
         <div class="about__body">
           <h2 data-split>The official home of Bincoo <em>in the region.</em></h2>
           <p class="lead" data-reveal>Bincoo designs smart coffee machines and brewing tools that let everyone who loves coffee become their own barista. Bincoo MENA brings that range to the Middle East &amp; North Africa &mdash; operated exclusively by KUVANI.</p>
-          <p class="lead" data-reveal>We don&rsquo;t sell directly to end customers. Bincoo MENA works through authorized distributors in each market, backing them with genuine Bincoo machines, partner pricing and hands-on support.</p>
-          <div class="notice" data-reveal>{I['briefcase']}<div><strong>Sold through authorized distributors</strong><p>Bincoo MENA does not sell directly to individuals or end customers. Contact us to find the authorized distributor in your market, or to become one.</p></div></div>
+          <p class="lead" data-reveal>Bincoo MENA works through authorized distributors in each market, backing them with genuine Bincoo machines, partner pricing and hands-on support. You can also order online, with free delivery in Qatar and international shipping quoted after your order.</p>
+          <div class="notice" data-reveal>{I['briefcase']}<div><strong>Online or through a distributor</strong><p>Order online from any country, or buy through the authorized distributor in your market. Contact us to find one, or to become one.</p></div></div>
           <blockquote class="quote" data-reveal>&ldquo;Coffee, reimagined. Smart machines. Exceptional brewing.&rdquo;<cite>Bincoo MENA</cite></blockquote>
         </div>
       </div>
@@ -807,6 +810,11 @@ def product_page(slug):
     others = [x for x in PRODUCTS if x["slug"] != slug]
     related = "".join(card(x, PRODUCTS.index(x) + 1, p) for x in others)
     price_val = d["configs"][0][1] if d["configs"] else pr["price"]
+    shop = SHOP.get(slug)
+    buy_attrs = f'''href="../shop/?add-to-cart={next(iter(shop.values()))}" data-buy='{json.dumps(shop)}\'''' if shop else ""
+    buy_main = f'''
+            <a class="btn btn--buy" {buy_attrs}>Buy now {I['arrow']}</a>''' if shop else ""
+    buy_bar = f'<a class="btn btn--block" {buy_attrs}>Buy now</a>' if shop else ""
 
     jsonld = {"@context": "https://schema.org", "@type": "Product", "name": pr["full"], "brand": {"@type": "Brand", "name": "Bincoo"},
               "image": [f"{DOMAIN}/assets/img/products/{n}.webp" for n, _, _ in d["thumbs"][:4]],
@@ -832,12 +840,12 @@ def product_page(slug):
           <h1 class="pdp__title"><span data-split>{pr['title_html']}</span><span class="pdp__type" data-reveal>{pr['cat']}</span></h1>
           <p class="lead" data-reveal>{d['lead']}</p>
           <div class="pdp__price" data-reveal>
-            {f'<small data-price>Retail reference (USD)</small><strong data-price data-price-value>{price_val}</strong>' if price_val else ''}
-            <span class="trade">{'Final pricing from the authorized distributor in your market' if price_val else 'Pricing on request through the authorized distributor in your market'}</span>
+            {f'<small data-price>Price (USD)</small><strong data-price data-price-value>{price_val}</strong>' if price_val else ''}
+            <span class="trade">{'Order online: free delivery in Qatar, international shipping quoted after your order' if price_val else 'Pricing on request through the authorized distributor in your market'}</span>
           </div>
           <div class="opt" data-option="color" data-reveal><span class="opt__label">Colour <span data-option-value="color"></span></span><div class="opt__row">{colors}</div></div>
           {configs}
-          <div class="pdp__ctas" data-reveal>
+          <div class="pdp__ctas" data-reveal>{buy_main}
             <a class="btn btn--wa" href="https://wa.me/{WA}" data-quote-wa>{I['wa']} Find a distributor on WhatsApp</a>
             <a class="btn btn--ghost" href="mailto:{EMAIL}" data-quote-mail>{I['mail']} Email us</a>
             <a class="btn btn--ghost" href="../?product={pr['value']}#inquiry">Contact form</a>
@@ -849,7 +857,7 @@ def product_page(slug):
           </div>
           <div class="keyfacts" data-reveal>{keyfacts}</div>
         </div>
-        <div class="pdp-bar"><a class="btn btn--wa btn--block" href="https://wa.me/{WA}" data-quote-wa>{I['wa']} Ask on WhatsApp</a></div>
+        <div class="pdp-bar{' pdp-bar--buy' if shop else ''}">{buy_bar}<a class="btn btn--wa btn--block" href="https://wa.me/{WA}" data-quote-wa>{I['wa']} {'WhatsApp' if shop else 'Ask on WhatsApp'}</a></div>
       </section>
     </div>
 
