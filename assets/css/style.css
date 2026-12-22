@@ -628,7 +628,6 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .pdp__info { display: grid; gap: 26px; padding-top: 8px; }
 .pdp__title { font-size: clamp(2.8rem, 6.4vw, 5.6rem); }
 .pdp__type { display: block; margin-top: 14px; font-family: var(--font-sans); font-size: clamp(.95rem, 1.2vw, 1.1rem); font-weight: 600; letter-spacing: .01em; line-height: 1.3; color: var(--muted); }
-.pdp__compare { justify-self: start; font-size: .95rem; }
 .pdp-bar { display: none; }
 .pdp__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; padding: 20px 0; border-block: 1px solid var(--line); }
 .pdp__price strong { font-family: var(--font-display); font-weight: 400; font-size: 2rem; line-height: 1; }
@@ -689,21 +688,6 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .recipes tbody th { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; }
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
-/* Machine comparison under the collection */
-.compare { margin-top: clamp(56px, 7vw, 96px); display: grid; gap: 20px; }
-.compare__title { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
-.compare__wrap { border-radius: var(--radius); box-shadow: 0 0 0 1px var(--line); background: var(--surface); }
-.compare-table { width: 100%; min-width: 820px; border-collapse: collapse; font-size: .92rem; }
-.compare-table th, .compare-table td { text-align: start; vertical-align: top; padding: 14px 18px; border-bottom: 1px solid var(--line); }
-.compare-table thead > tr > * { background: var(--surface-2); }
-.compare-table thead a { font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; transition: color .3s; }
-.compare-table thead a:hover { color: var(--accent-text); }
-.compare-table tbody th { width: 150px; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.compare-table tbody tr:last-child > * { border-bottom: 0; }
-/* The row labels stay in view while the table scrolls sideways on phones */
-.compare-table tr > :first-child { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--surface); }
-.compare-table thead tr > :first-child { background: var(--surface-2); }
-.compare__note { font-size: .82rem; color: var(--muted); }
 
 /* Lightbox */
 .lightbox { position: fixed; inset: 0; z-index: 10002; background: rgba(8,7,6,.92); display: grid; place-items: center; padding: 24px; opacity: 0; visibility: hidden; transition: opacity .4s, visibility .4s; }

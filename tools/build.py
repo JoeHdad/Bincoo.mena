@@ -67,27 +67,6 @@ PRODUCTS = [
 ]
 BY_SLUG = {p["slug"]: p for p in PRODUCTS}
 
-# Side-by-side facts, taken only from Bincoo's published specs ("—" = not published)
-COMPARE = [
- ("Type", ["Smart espresso machine", "Grind &amp; brew pour-over", "Automatic pour-over brewer", "Commercial pour-over, 3 heads"]),
- ("Brewing", ["Espresso, cold extraction, milk steaming", "Pour-over with built-in burr grinder; tea and hot water", "6 presets &middot; 3 pour techniques", "Simultaneous brewing on all 3 heads"]),
- ("Throughput", ["&mdash;", "About 3 min per brew", "&mdash;", "75&ndash;90 cups per hour"]),
- ("Control", ["3.4&Prime; touch screen + Bluetooth app", "4.3&Prime; HD touch screen + Bincoo mini-program", "Touch panel + Bluetooth mini-program", "3 colour touch screens"]),
- ("Water supply", ["Automatic, external inlet supported", "&mdash;", "Automatic, external water line", "Direct water connection"]),
- ("Power", ["2600 W &middot; 220 V ~ 50 Hz", "1130 W heating &middot; 220 V ~ 50 Hz", "&mdash;", "3400 W &middot; 220&ndash;240 V &middot; dedicated 16 A"]),
- ("Size &amp; weight", ["300 &times; 340 &times; 339 mm &middot; 11 kg", "22 &times; 16 &times; 36 cm &middot; 11.7 kg", "&mdash;", "780 &times; 430 &times; 640 mm &middot; 40&ndash;45 kg"]),
- ("Colours", ["Black &middot; White", "Black &middot; White", "Black &middot; White", "Black"]),
-]
-
-def compare_table(p=""):
-    head = "".join(f'<th scope="col"><a href="{p}products/{x["slug"]}.html">{x["name"]}</a></th>' for x in PRODUCTS)
-    rows = "".join(f'<tr><th scope="row">{label}</th>' + "".join(f"<td>{v}</td>" for v in vals) + "</tr>" for label, vals in COMPARE)
-    price = '<tr data-price><th scope="row">Retail ref. (USD)</th>' + "".join(f'<td>{x["price"] or "On request"}</td>' for x in PRODUCTS) + "</tr>"
-    return f'''<div class="compare" id="compare" data-reveal>
-          <h3 class="compare__title">Compare them <em>side by side.</em></h3>
-          <div class="table-wrap compare__wrap" tabindex="0" role="region" aria-label="Machine comparison, scrolls sideways"><table class="compare-table"><thead><tr><td></td>{head}</tr></thead><tbody>{rows}{price}</tbody></table></div>
-          <p class="compare__note">&mdash; not published by Bincoo. Prices are retail references; final pricing comes from the authorized distributor in your market.</p>
-        </div>'''
 
 HERO = [
  dict(slug="lucid", name="Lucid", logo="lucid.svg", image="s2-black", alt="Bincoo Lucid smart espresso machine in black",
@@ -456,7 +435,6 @@ def home():
         </div>
         <div class="products-grid" data-stagger=".12">{cards}
         </div>
-        {compare_table()}
       </div>
     </section>
 
@@ -870,7 +848,6 @@ def product_page(slug):
             <div>{I['briefcase']}<strong>Direct line</strong>Questions? Our team answers on WhatsApp.</div>
           </div>
           <div class="keyfacts" data-reveal>{keyfacts}</div>
-          <a class="link-arrow pdp__compare" href="../#compare">Compare all four machines {I['arrow']}</a>
         </div>
         <div class="pdp-bar"><a class="btn btn--wa btn--block" href="https://wa.me/{WA}" data-quote-wa>{I['wa']} Ask on WhatsApp</a></div>
       </section>

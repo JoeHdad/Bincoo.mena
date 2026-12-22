@@ -208,8 +208,6 @@ A fixed film-grain overlay (opacity 0.035 light, 0.05 dark) adds a faint tactile
 
 **Navigation.** Text links with a crimson underline that draws in from the left on hover; the active page keeps it. Below 1100px a round burger opens a full-screen menu with large Fraunces links, and a round WhatsApp button (44px) stays in the header next to it.
 
-**Comparison table.** Under the collection: one column per machine (Fraunces names linking to their pages), uppercase row labels that stay pinned while the table scrolls sideways on phones, values from Bincoo's published specs only, and an em dash where a value is not published.
-
 **Product page on phones.** Name, machine type and price come before the gallery (4:3). Once the main buttons scroll above the screen, a full-width WhatsApp bar slides up from the bottom and the chat launcher moves above it.
 
 **Button labels.** One label per behaviour: "Find a distributor" always goes to the contact form; anything that opens WhatsApp says so ("Ask on WhatsApp") and is green.
