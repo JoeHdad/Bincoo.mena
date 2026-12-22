@@ -22,6 +22,7 @@ I = {
  "ig": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>',
  "sun": '<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
  "moon": '<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
+ "bag": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l1 12h-15l1-12z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></svg>',
  "tick": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>',
  "star": '<svg class="marquee__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>',
  "cup": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5c-.8 1 .8 2 0 3.5M12 2.5c-.8 1 .8 2 0 3.5"/></svg>',
@@ -51,7 +52,7 @@ PRODUCTS = [
  dict(slug="lucid", value="lucid", name="Lucid", title_html="Lucid",
       full="Bincoo Lucid Smart Espresso Machine", cat="Smart Espresso Machine", tag="Flagship",
       card_desc="Dual-boiler espresso with a 3.4&Prime; touch screen, Bluetooth app control and 3&ndash;12 bar pressure profiling.",
-      price="$2,200", main="s2-black", alt="s2-white"),
+      price="$2,200", main="s2-black", alt="lucid-white"),
  dict(slug="orchestra", value="orchestra", name="Orchestra", title_html="Orchestra",
       full="Bincoo Orchestra Automatic Pour-Over Machine", cat="Grind &amp; Brew Pour-Over", tag="Grind &amp; Brew",
       card_desc="Grinds, blooms and pours on its own &mdash; barista-quality pour-over in about three minutes.",
@@ -290,6 +291,23 @@ def home():
     cards = "".join(card(pr, i + 1) for i, pr in enumerate(PRODUCTS))
     copts = country_options()
 
+    # Buy dock under the hero tile: the machine on show, its price, colours and a Buy now button
+    def dock(k, h):
+        pr = BY_SLUG[h["slug"]]; shop = SHOP.get(h["slug"])
+        name = f'<a class="dock__name" href="products/{h["slug"]}.html">{h["name"]}</a>'
+        if shop:
+            fits = {n: f for n, f, _ in PDP[h["slug"]]["thumbs"]}
+            sw = "".join(f'<button class="dock__swatch" type="button" aria-pressed="{"true" if i == 0 else "false"}" aria-label="{h["name"]} in {c.lower()}" title="{c}" data-color="{c}" data-id="{shop[c]}" data-img="assets/img/products/{im}.webp" data-fit="{fits[im]}"><span class="swatch swatch--{c.lower()}"></span></button>' for i, (c, im) in enumerate(PDP[h["slug"]]["colors"]))
+            info = f'<strong class="dock__price" data-price>{pr["price"]}</strong><small>Free delivery in Qatar</small>'
+            first = next(iter(shop))
+            act = f'<a class="btn dock__buy" href="shop/?add-to-cart={shop[first]}" aria-label="Buy {h["name"]} in {first.lower()} now">{I["bag"]} Buy now</a>'
+        else:
+            sw = ""
+            info = '<strong class="dock__price">On request</strong><small>Made for busy caf&eacute;s</small>'
+            act = f'<a class="btn btn--wa" href="#" data-wa="{pr["full"]}">{I["wa"]} Ask on WhatsApp</a>'
+        return f'<div class="dock__item{" is-active" if k == 0 else ""}"><div class="dock__info">{name}{info}</div><div class="dock__swatches">{sw}</div>{act}</div>'
+    docks = "".join(dock(k, h) for k, h in enumerate(HERO))
+
     # Hero slider: one slide per machine, each with its own three spec chips
     slides = "".join(
         img(h["image"], p, h["alt"], "hero__slide" + (" is-active" if k == 0 else "") + (" hero__slide--photo" if is_photo(h["image"]) else ""), lazy=False, extra=f' data-bg="{edge_color(h["image"])}"' if is_photo(h["image"]) else "").replace(' fetchpriority="high"', ' fetchpriority="high"' if k == 0 else ' decoding="async"')
@@ -417,6 +435,7 @@ def home():
             <a class="hero__tile-link" href="products/{HERO[0]['slug']}.html" aria-label="View {HERO[0]['name']}"></a>
           </div>
           {chips}
+          <div class="dock" role="group" aria-label="Buy the machine on show">{docks}</div>
           <div class="hero__nav" aria-label="Featured machines">{dots}</div>
           <div class="hero__badge" aria-label="Exclusively through KUVANI">
             <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring-path" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#ring-path" textLength="236" lengthAdjust="spacing">Exclusively through Kuvani &middot; Official Bincoo &middot;</textPath></text></svg>
@@ -593,12 +612,12 @@ PDP = {
     highlight="Built for the <em>espresso bar.</em>",
     desc="Bincoo Lucid smart espresso machine: 3.4\" touch screen and Bluetooth app control, triple pumps with dual instant boilers, 58 mm group head and 3–12 bar pressure profiling. Available through authorized distributors in MENA.",
     lead="A dual-control espresso machine with a 3.4-inch HD touch screen and Bluetooth app, triple pumps and dual instant boilers, a 58&nbsp;mm professional group head and fully adjustable pressure, temperature and flow.",
-    thumbs=[("s2-black", "contain", "Lucid in black"), ("s2-white", "contain", "Lucid in white"),
+    thumbs=[("s2-black", "contain", "Lucid in black"), ("lucid-white", "contain", "Lucid in white"),
             ("s2-life-espresso", "cover", "Lucid pulling a shot on a bar counter"), ("s2-life-white", "cover", "Lucid in white with steam"),
             ("s2-life-pitcher", "cover", "Steaming milk with the Lucid"), ("s2-life-portafilter", "cover", "58 mm portafilter detail"),
             ("s2-life-steam", "cover", "Lucid steam in action"), ("s2-app", "cover", "Touch screen and mobile app control"),
             ("s2-cutaway", "cover", "Thermal group head cutaway"), ("s2-life-grinder", "cover", "Lucid with grinder at home")],
-    colors=[("Black", "s2-black"), ("White", "s2-white")],
+    colors=[("Black", "s2-black"), ("White", "lucid-white")],
     configs=None,
     keyfacts=[("Control", "3.4&Prime; touch screen + app"), ("Pressure", "3&ndash;12 bar, adjustable"), ("Group head", "58 mm thermal"), ("Boilers", "Triple pumps, dual instant")],
     features=[

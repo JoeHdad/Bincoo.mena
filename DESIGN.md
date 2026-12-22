@@ -210,6 +210,8 @@ A fixed film-grain overlay (opacity 0.035 light, 0.05 dark) adds a faint tactile
 
 **Product page on phones.** Name, machine type and price come before the gallery (4:3). Once the main buttons scroll above the screen, a full-width WhatsApp bar slides up from the bottom and the chat launcher moves above it.
 
+**Buy dock (signature).** A surface plate (22px radius) overlapping the bottom of the hero tile, changing with the slider: machine name, price, colour swatches and the page's only crimson-filled button, "Buy now" (#C8173F, white 5.8:1). Picking a colour swaps the photo and the cart link and holds the slider. The tile height follows the screen (`--tile-h`), so the dock is always on the first screen; below 900px the machine and dock come before the headline. Harmony shows "On request" and a WhatsApp button.
+
 **Button labels.** One label per behaviour: "Find a distributor" always goes to the contact form; anything that opens WhatsApp says so ("Ask on WhatsApp") and is green.
 
 **Chat assistant (signature).** A round launcher bottom-right (52px on phones, turning ivory over the dark footer) opens a panel with a crimson italic "B" avatar. Assistant messages are surface bubbles with a hairline; user messages are ink bubbles. Errors get a crimson-tinted edge and a WhatsApp fallback button.

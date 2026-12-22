@@ -275,7 +275,7 @@ html:not(.js) .preloader { display: none; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(72px, 10vw, 130px); overflow: clip; }
-.hero__grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.hero__grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
 .hero__title { margin: 0 0 28px; }
 .hero__title .line { display: block; overflow: hidden; padding-bottom: .06em; }
 .hero__title .line > span { display: inline-block; }
@@ -285,16 +285,17 @@ html:not(.js) .preloader { display: none; }
 .hero__meta strong { font-family: var(--font-display); font-size: 1.6rem; font-weight: 400; line-height: 1; }
 .hero__meta div > span { font-size: .8rem; color: var(--muted); letter-spacing: .04em; }
 
-.hero__visual { position: relative; }
+/* The tile is sized from the screen height so the buy dock is always on the first screen */
+.hero__visual { position: relative; --tile-h: clamp(320px, calc(100svh - 300px), 620px); }
 .hero__tile {
-  position: relative; aspect-ratio: 1 / 1.08; border-radius: var(--radius-lg);
+  position: relative; height: var(--tile-h); border-radius: var(--radius-lg);
   background: radial-gradient(120% 90% at 50% 20%, #FFFFFF 0%, var(--tile) 60%, #E6E1D8 100%);
   overflow: hidden; box-shadow: var(--shadow-lg);
 }
 /* Carries the tile background so the slides' multiply blend has something to blend with inside this layer */
 .hero__slides { position: absolute; inset: 0; will-change: transform; background: inherit; }
 .hero__slide {
-  position: absolute; inset: 8% 4% 6%; width: 92%; height: 86%; object-fit: contain; mix-blend-mode: multiply;
+  position: absolute; inset: 6% 4% auto; width: 92%; height: calc(92% - 52px); object-fit: contain; mix-blend-mode: multiply;
   opacity: 0; transform: translateX(7%) scale(.94); filter: blur(4px);
   transition: opacity .9s var(--ease), transform 1.3s var(--ease-out), filter .9s var(--ease);
 }
@@ -303,12 +304,33 @@ html:not(.js) .preloader { display: none; }
 .hero__tile-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 
 /* Each slide's spec chips sit over the tile and swap with the slide */
-.hero__chips { position: absolute; top: 0; left: 0; right: 0; aspect-ratio: 1 / 1.08; z-index: 2; pointer-events: none; visibility: hidden; transition: visibility 0s .7s; }
+.hero__chips { position: absolute; top: 0; left: 0; right: 0; height: var(--tile-h); z-index: 2; pointer-events: none; visibility: hidden; transition: visibility 0s .7s; }
 .hero__chips.is-active { visibility: visible; transition-delay: 0s; }
 .hero__chips .chip { opacity: 0; translate: 0 16px; transition: opacity .5s var(--ease), translate .5s var(--ease); }
 .hero__chips.is-active .chip { opacity: 1; translate: 0 0; transition: opacity .7s var(--ease) .35s, translate 1s var(--ease-out) .35s; }
 .hero__chips.is-active .chip--2 { transition-delay: .5s; }
 .hero__chips.is-active .chip--3 { transition-delay: .65s; }
+
+/* Orbit's white photo has its own scene, so it fills the tile */
+.hero__slide.is-scene { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; mix-blend-mode: normal; }
+.hero__slide.is-swapping { opacity: 0; transition: opacity .25s var(--ease); }
+
+/* Buy dock: a counter plate overlapping the tile, changing with the machine on show */
+.dock { position: relative; z-index: 3; display: grid; margin: -46px 22px 0; padding: 16px; padding-inline-start: 24px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-lg), 0 0 0 1px var(--line); overflow: hidden; }
+.dock__item { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 18px; opacity: 0; visibility: hidden; translate: 0 18px; transition: opacity .3s var(--ease), translate .3s var(--ease), visibility 0s .3s; }
+.dock__item.is-active { opacity: 1; visibility: visible; translate: 0 0; transition: opacity .5s var(--ease) .2s, translate .7s var(--ease-out) .2s, visibility 0s .2s; }
+.dock__info { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 12px; row-gap: 2px; min-width: 0; }
+.dock__name { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.1; }
+.dock__price { font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.dock__info small { grid-column: 1 / -1; font-size: .8rem; color: var(--muted); }
+.dock__swatches { display: flex; }
+.dock__swatch { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+.dock__swatch .swatch { width: 26px; height: 26px; transition: outline-color .3s; outline: 2px solid transparent; outline-offset: 3px; }
+.dock__swatch:hover .swatch { outline-color: var(--line-strong); }
+.dock__swatch[aria-pressed="true"] .swatch { outline-color: var(--ink); }
+/* The one crimson button on the page: 5.8:1 with white in both themes */
+.dock__buy { --btn-bg: #C8173F; --btn-fg: #fff; }
+.dock__buy::before { background: #A31233; }
 
 /* Slide indicators with a 5 s progress bar (the bar's animationend advances the slider) */
 .hero__nav { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 14px; margin-top: 20px; }
@@ -320,7 +342,8 @@ html:not(.js) .preloader { display: none; }
 .hero__dot.is-done .hero__dot-bar i { transform: scaleX(1); background: var(--ink); opacity: .35; }
 .js:not(.is-loaded) .hero__dot.is-active .hero__dot-bar i,
 .hero__visual:hover .hero__dot.is-active .hero__dot-bar i,
-.hero__visual.is-paused .hero__dot.is-active .hero__dot-bar i { animation-play-state: paused; }
+.hero__visual.is-paused .hero__dot.is-active .hero__dot-bar i,
+.hero__visual.is-held .hero__dot.is-active .hero__dot-bar i { animation-play-state: paused; }
 .hero__dot-label { font-size: .78rem; font-weight: 600; letter-spacing: .02em; line-height: 1.3; }
 /* Machine logos under the hero slide: black on light theme, white on dark */
 .hero__dot-logo { display: flex; align-items: center; height: 30px; }
@@ -339,7 +362,7 @@ html:not(.js) .preloader { display: none; }
   .hero__nav { grid-auto-flow: row; grid-template-columns: 1fr 1fr; row-gap: 16px; column-gap: 20px; }
 }
 @keyframes hero-progress { to { transform: scaleX(1); } }
-.hero__tile::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 7%; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.18), transparent); filter: blur(6px); }
+.hero__tile::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 46px; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.18), transparent); filter: blur(6px); }
 .hero__watermark {
   position: absolute; top: 50%; left: 50%; translate: -50% -50%;
   font-family: var(--font-display); font-style: italic; font-weight: 300;
@@ -361,7 +384,7 @@ html:not(.js) .preloader { display: none; }
 .chip i svg { width: 15px; height: 15px; }
 .chip--1 { top: 12%; inset-inline-start: -6%; }
 .chip--2 { top: 46%; inset-inline-end: -5%; }
-.chip--3 { bottom: 12%; inset-inline-start: 4%; }
+.chip--3 { bottom: 17%; inset-inline-start: 4%; }
 .chip i.red { background: #E51F4D; }
 
 .hero__badge {
@@ -670,7 +693,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .gallery__main img.is-photo { object-fit: contain; padding: 0; mix-blend-mode: normal; }
 .p-card__media img.is-photo { mix-blend-mode: normal; padding: 4%; }
 .chapter__tile img.is-photo { mix-blend-mode: normal; padding: 4%; }
-.hero__slide--photo { mix-blend-mode: normal; inset: 6% 3%; width: 94%; height: 88%; }
+.hero__slide--photo { mix-blend-mode: normal; inset: 5% 3% auto; width: 94%; height: calc(92% - 46px); }
 .hero__tile { transition: background-color .9s var(--ease); }
 .feature__body { display: grid; gap: 20px; }
 .feature__title { font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.08; }
@@ -716,7 +739,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .reveal-ready [data-reveal].is-in { opacity: 1; transform: none; }
 .reveal-ready [data-reveal="clip"].is-in { clip-path: inset(0 0 0 0); }
 
-[data-split] .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+[data-split] .w { display: inline-block; overflow: hidden; vertical-align: top; padding-block: .12em .1em; margin-block: -.12em -.1em; padding-inline-end: .06em; margin-inline-end: -.06em; }
 [data-split] .w > span { display: inline-block; }
 .reveal-ready [data-split] .w > span { transform: translateY(110%); transition: transform 1.25s var(--ease-out); transition-delay: var(--d, 0s); }
 .reveal-ready [data-split].is-in .w > span { transform: none; }
@@ -752,7 +775,8 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 @media (max-width: 900px) {
   :root { --header-h: 68px; }
   .hero__grid, .chapter, .about, .faq, .inquiry, .pdp, .feature, .specs, .b2b-banner, .footer__cta, .section-head--split { grid-template-columns: 1fr; }
-  .hero__visual { max-width: 560px; margin-inline: auto; width: 100%; }
+  /* The machine and its buy dock come first, so buying never needs a scroll */
+  .hero__visual { order: -1; max-width: 560px; margin-inline: auto; width: 100%; --tile-h: clamp(300px, calc(100svh - 330px), 560px); }
   .chapter--flip .chapter__media, .feature:nth-child(even) .feature__media { order: 0; }
   .chapter__tile { inset-inline-end: 4%; width: 40%; }
   .chapter--flip .chapter__tile { inset-inline-start: 4%; }
@@ -782,17 +806,18 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   .brand__mena { letter-spacing: .24em; }
   .logo-bincoo { width: 88px; }
   .header__actions { gap: 8px; }
-  /* Phones: the machine first, then the headline; the stat strip goes */
-  .hero__visual { order: -1; }
-  .hero__tile, .hero__chips { aspect-ratio: 1 / .92; }
+  /* Phones: the stat strip goes */
+  .hero__visual { --tile-h: clamp(230px, calc(100svh - 345px), 330px); }
+  .dock { margin: -34px 10px 0; padding: 14px; }
+  .dock__item { grid-template-columns: 1fr auto; gap: 12px; }
+  .dock__item > .btn { grid-column: 1 / -1; }
   .hero__meta { display: none; }
   .hero__badge { width: 96px; height: 96px; inset-inline-end: -4px; top: -10px; }
   .hero__badge .logo-kuvani { width: 44px; }
   .chip { font-size: .75rem; padding-block: 8px; padding-inline: 8px 12px; }
   .chip i { width: 26px; height: 26px; }
-  .chip--1 { top: 6%; inset-inline-start: 3%; }
-  .chip--2 { top: auto; bottom: 26%; inset-inline-end: 3%; }
-  .chip--3 { bottom: 5%; }
+  .chip--1 { top: auto; bottom: 19%; inset-inline-start: 3%; }
+  .chip--2, .chip--3 { display: none; } /* one chip is enough next to the dock */
   .chapter__stats { grid-template-columns: 1fr; }
   .stat + .stat { padding-inline-start: 0; border-inline-start: 0; border-top: 1px solid var(--line); padding-top: 18px; }
   .stat { padding: 18px 0 0; }

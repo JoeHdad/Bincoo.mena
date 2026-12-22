@@ -95,11 +95,14 @@ const CONFIG = {
     const slides = $$(".hero__slide", heroVisual);
     const chipSets = $$(".hero__chips", heroVisual);
     const dots = $$(".hero__dot", heroVisual);
+    const docks = $$(".dock__item", heroVisual);
     const link = $(".hero__tile-link", heroVisual);
     let index = 0;
+    let changedAt = -Infinity;
 
     const go = (next) => {
       if (next === index) return;
+      changedAt = performance.now();
       const prev = index;
       index = (next + slides.length) % slides.length;
       slides[prev].classList.remove("is-active");
@@ -113,6 +116,7 @@ const CONFIG = {
         c.classList.toggle("is-active", i === index);
         c.setAttribute("aria-hidden", String(i !== index));
       });
+      docks.forEach((d, i) => d.classList.toggle("is-active", i === index));
       dots.forEach((d, i) => {
         d.classList.remove("is-active");
         d.classList.toggle("is-done", i < index);
@@ -126,7 +130,44 @@ const CONFIG = {
       }
     };
 
-    dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
+    dots.forEach((d, i) => d.addEventListener("click", () => { heroVisual.classList.remove("is-held"); go(i); }));
+
+    // Buy dock: picking a colour swaps the photo and the cart link, and holds the slider on that machine
+    const dock = $(".dock", heroVisual);
+    if (dock) {
+      const hold = () => heroVisual.classList.add("is-held");
+      dock.addEventListener("pointerdown", hold);
+      dock.addEventListener("focusin", hold);
+      // A tap that lands just as the slide turns over must not buy the wrong machine
+      dock.addEventListener("click", (e) => {
+        if (e.target.closest("a") && performance.now() - changedAt < 600) e.preventDefault();
+      });
+      docks.forEach((item, i) => {
+        const swatches = $$(".dock__swatch", item);
+        const buy = $(".dock__buy", item);
+        swatches.forEach((s) => s.addEventListener("click", () => {
+          hold();
+          swatches.forEach((x) => x.setAttribute("aria-pressed", String(x === s)));
+          buy.href = buy.href.replace(/add-to-cart=\d+/, `add-to-cart=${s.dataset.id}`);
+          buy.setAttribute("aria-label", `Buy ${dots[i].dataset.name} in ${s.dataset.color.toLowerCase()} now`);
+          const img = slides[i];
+          const picked = () => s.getAttribute("aria-pressed") === "true";
+          const pre = new Image();
+          pre.onload = () => {
+            if (!picked()) return; // another colour was chosen meanwhile
+            img.classList.add("is-swapping");
+            setTimeout(() => {
+              if (picked()) {
+                img.src = s.dataset.img;
+                img.classList.toggle("is-scene", s.dataset.fit === "cover");
+              }
+              img.classList.remove("is-swapping");
+            }, 250);
+          };
+          pre.src = s.dataset.img;
+        }));
+      });
+    }
     // Autoplay follows the progress bar, so hovering (which pauses the bar) also pauses the slider
     if (!reduceMotion) {
       dots.forEach((d) => $(".hero__dot-bar i", d).addEventListener("animationend", () => go(index + 1)));
