@@ -36,7 +36,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	$css = dirname( untrailingslashit( ABSPATH ) ) . '/assets/css/shop.css';
 	wp_enqueue_style( 'bincoo-shop-fonts', 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Manrope:wght@400;500;600;700;800&display=swap', array(), null );
-	wp_enqueue_style( 'bincoo-shop', '/assets/css/shop.css', array(), is_readable( $css ) ? filemtime( $css ) : '1' );
+	// Full address: WordPress would put /shop in front of a path that starts with "/".
+	$site = preg_replace( '#^(https?://[^/]+).*$#', '$1', home_url() );
+	wp_enqueue_style( 'bincoo-shop', $site . '/assets/css/shop.css', array(), is_readable( $css ) ? filemtime( $css ) : '1' );
 }, 100 );
 
 // "Continue shopping" and "Return to shop" go to the machines on the main site.
