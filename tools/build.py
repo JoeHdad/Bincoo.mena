@@ -865,7 +865,7 @@ def product_page(slug):
           <div class="opt" data-option="color" data-reveal><span class="opt__label">Colour <span data-option-value="color"></span></span><div class="opt__row">{colors}</div></div>
           {configs}
           <div class="pdp__ctas" data-reveal>{buy_main}
-            <a class="btn btn--wa" href="https://wa.me/{WA}" data-quote-wa>{I['wa']} Find a distributor on WhatsApp</a>
+            <a class="btn btn--wa" href="https://wa.me/{WA}" data-quote-wa>{I['wa']} Ask on WhatsApp</a>
             <a class="btn btn--ghost" href="mailto:{EMAIL}" data-quote-mail>{I['mail']} Email us</a>
             <a class="btn btn--ghost" href="../?product={pr['value']}#inquiry">Contact form</a>
           </div>

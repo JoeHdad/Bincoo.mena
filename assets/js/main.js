@@ -321,13 +321,14 @@ const CONFIG = {
   /* ---------- WhatsApp / email helpers ---------- */
   const waLink = (text) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
   const mailLink = (subject, body) => `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  // Without a product (general buttons) the customer fills in the machine too
   const quoteText = (product) =>
-    `Hello Bincoo MENA team,\n\nI'm interested in:\n• ${product}\n\nCould you connect me with the authorized distributor in my country?\n\nName: \nCompany: \nCountry: `;
+    `Hello Bincoo MENA team,\n\n${product ? `I'm interested in: ${product}` : "I'm interested in a Bincoo machine."}\n\nHow and where can I buy it, with delivery to my country?\n\n${product ? "" : "Machine: \n"}Use (commercial or personal): \nQuantity: \nCountry: \nName: `;
 
   // Generic "quote" links (product cards, CTAs)
   $$("[data-wa]").forEach((a) => {
     const product = a.dataset.wa;
-    a.href = waLink(product ? quoteText(product) : "Hello Bincoo MENA team, I'd like to find the authorized Bincoo distributor in my country.");
+    a.href = waLink(quoteText(product));
     a.target = "_blank";
     a.rel = "noopener";
   });
