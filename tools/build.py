@@ -212,7 +212,7 @@ def header(p="", home=True):
   <div class="topbar">
     <div class="container">
       <span class="topbar__dot"></span>
-      <span>Official Bincoo MENA <span class="topbar__long">&middot; Sold through authorized distributors</span></span>
+      <span>Official Bincoo MENA <span class="topbar__long">&middot; Free delivery in Qatar</span></span>
       <span aria-hidden="true">&middot;</span>
       <span style="display:inline-flex;align-items:center;gap:8px">Exclusively through {kuvani(p=p)}</span>
     </div>
@@ -399,13 +399,13 @@ def home():
             ("A direct line to our team", "Talk to real people on WhatsApp or email. Fast answers, clear terms, no call centres."),
             ("Regional focus", "Dedicated to the Middle East &amp; North Africa, from the Gulf and the Levant to North Africa."),
             ("Genuine Bincoo products", "Official machines exactly as the brand designed them, supplied through the authorised channel."),
-            ("Distributor-led, by design", "No direct sales to end customers &mdash; every purchase goes through an authorized distributor in your market.")]
+            ("Online or through a distributor", "Order Lucid, Orchestra and Orbit online, or buy through the authorized distributor in your market.")]
     benefits = "".join(f'<div class="benefit" data-reveal><h3>{t}</h3><p>{d}</p></div>' for k, (t, d) in enumerate(bens))
 
     steps_data = [("Get in touch", "Tell us your country and what you&rsquo;re looking for &mdash; buying, or becoming a distributor."),
-                  ("Meet your distributor", "We connect you with the authorized Bincoo distributor for your market."),
+                  ("Choose how to buy", "Order online, or let us connect you with the authorized distributor in your market."),
                   ("Get pricing &amp; availability", "Our team confirms availability and delivery, and shares pricing for Harmony."),
-                  ("Start brewing", "Set up with support from your distributor, backed by our regional team.")]
+                  ("Start brewing", "Set up with support from our regional team or your distributor.")]
     steps = "".join(f'<div class="step" data-reveal><span class="step__n">0{k+1}</span><h3>{t}</h3><p>{d}</p></div>' for k, (t, d) in enumerate(steps_data))
 
     faqs = FAQS
