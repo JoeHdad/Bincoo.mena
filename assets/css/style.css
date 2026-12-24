@@ -328,9 +328,9 @@ html:not(.js) .preloader { display: none; }
 .dock__swatch .swatch { width: 26px; height: 26px; transition: outline-color .3s; outline: 2px solid transparent; outline-offset: 3px; }
 .dock__swatch:hover .swatch { outline-color: var(--line-strong); }
 .dock__swatch[aria-pressed="true"] .swatch { outline-color: var(--ink); }
-/* The one crimson button on the page: 5.8:1 with white in both themes */
-.dock__buy { --btn-bg: #C8173F; --btn-fg: #fff; }
-.dock__buy::before { background: #A31233; }
+/* Crimson is only for Buy now: 5.8:1 with white in both themes */
+.btn--crimson { --btn-bg: #C8173F; --btn-fg: #fff; }
+.btn--crimson::before { background: #A31233; }
 
 /* Slide indicators with a 5 s progress bar (the bar's animationend advances the slider) */
 .hero__nav { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 14px; margin-top: 20px; }
@@ -410,10 +410,11 @@ html:not(.js) .preloader { display: none; }
 .p-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 9%; mix-blend-mode: multiply; transition: transform 1.1s var(--ease-out), opacity .6s; }
 .p-card__media img.alt { opacity: 0; }
 .p-card:hover .p-card__media img { transform: scale(1.06); }
-.p-card:hover .p-card__media img.alt { opacity: 1; }
-.p-card:hover .p-card__media img.main:has(+ img.alt) { opacity: 0; }
+.p-card__media img.is-scene { object-fit: cover; padding: 0; mix-blend-mode: normal; }
+.p-card.is-alt .p-card__media img.alt { opacity: 1; }
+.p-card.is-alt .p-card__media img.main { opacity: 0; }
 .p-card__tag { position: absolute; inset-inline-end: 18px; top: 18px; z-index: 1; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.8); color: #15130F; backdrop-filter: blur(8px); }
-.p-card__body { padding: 26px 26px 28px; display: grid; gap: 12px; flex: 1; align-content: start; }
+.p-card__body { padding: 26px 26px 28px; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 12px; flex: 1; } /* 1fr: prices and buttons line up across cards */
 .p-card__cat { margin-top: -6px; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .p-card__name { font-family: var(--font-display); font-size: 1.75rem; line-height: 1.1; letter-spacing: -.015em; }
 .p-card__desc { color: var(--muted); font-size: .95rem; }
@@ -430,7 +431,8 @@ html:not(.js) .preloader { display: none; }
 .p-card__actions .btn { flex: 1 1 150px; min-width: 0; }
 .p-card, .p-card__body { min-width: 0; }
 .p-card__link { position: absolute; inset: 0; z-index: 0; }
-.p-card__actions, .p-card__actions * { position: relative; z-index: 1; }
+.p-card__actions, .p-card__actions *, .p-card__swatches { position: relative; z-index: 1; }
+.p-card__swatches { display: flex; margin-inline-end: -9px; }
 
 /* ---------- Showcase chapters ---------- */
 .chapter { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 110px); align-items: center; }

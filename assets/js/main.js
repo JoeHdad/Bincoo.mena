@@ -325,6 +325,18 @@ const CONFIG = {
   const quoteText = (product) =>
     `Hello Bincoo MENA team,\n\n${product ? `I'm interested in: ${product}` : "I'm interested in a Bincoo machine."}\n\nHow and where can I buy it, with delivery to my country?\n\n${product ? "" : "Machine: \n"}Use (commercial or personal): \nQuantity: \nCountry: \nName: `;
 
+  /* ---------- Product cards: the picked colour drives the photo and the Buy now link ---------- */
+  $$("[data-card-buy]").forEach((buy) => {
+    const cardEl = buy.closest(".p-card");
+    const swatches = $$(".dock__swatch", cardEl);
+    swatches.forEach((s, i) => s.addEventListener("click", () => {
+      swatches.forEach((x) => x.setAttribute("aria-pressed", String(x === s)));
+      cardEl.classList.toggle("is-alt", i > 0);
+      buy.href = buy.href.replace(/add-to-cart=\d+/, `add-to-cart=${s.dataset.id}`);
+      buy.setAttribute("aria-label", `Buy ${buy.dataset.cardBuy} in ${s.dataset.color.toLowerCase()} now`);
+    }));
+  });
+
   // Generic "quote" links (product cards, CTAs)
   $$("[data-wa]").forEach((a) => {
     const product = a.dataset.wa;
@@ -417,8 +429,11 @@ const CONFIG = {
     const ctas = $(".pdp__ctas", pdp);
     if (ctas && $(".pdp-bar", pdp)) {
       let barTick = false;
+      const others = $(".products-grid");
       const updateBar = () => {
-        root.classList.toggle("has-pdp-bar", ctas.getBoundingClientRect().bottom < 0);
+        // Step aside once the other machines' cards arrive: they have their own Buy now
+        const passed = others && others.getBoundingClientRect().top < window.innerHeight * 0.8;
+        root.classList.toggle("has-pdp-bar", ctas.getBoundingClientRect().bottom < 0 && !passed);
         barTick = false;
       };
       window.addEventListener("scroll", () => {

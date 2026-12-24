@@ -123,7 +123,19 @@ def img(name, p="", alt="", cls="", lazy=True, extra=""):
 
 def card(pr, i, p=""):
     href = f'{p}products/{pr["slug"]}.html'
-    alt_img = img(pr["alt"], p, f'{pr["name"]} in white', "alt") if pr["alt"] else ""
+    shop = SHOP.get(pr["slug"]); colors = PDP[pr["slug"]]["colors"]
+    alt_img = ""
+    if shop:
+        # Second colour: shown when its swatch is picked; the Buy now link follows
+        white = dict(colors)["White"]; fits = {n: f for n, f, _ in PDP[pr["slug"]]["thumbs"]}
+        alt_img = img(white, p, f'{pr["name"]} in white', "alt" + (" is-scene" if fits[white] == "cover" else ""))
+        first = next(iter(shop))
+        swatches = '<div class="p-card__swatches" role="group" aria-label="Colour">' + "".join(
+            f'<button class="dock__swatch" type="button" aria-pressed="{"true" if c == first else "false"}" aria-label="{pr["name"]} in {c.lower()}" title="{c}" data-color="{c}" data-id="{shop[c]}"><span class="swatch swatch--{c.lower()}"></span></button>' for c, _ in colors) + "</div>"
+        action = f'<a class="btn btn--sm btn--crimson" href="{p}shop/?add-to-cart={shop[first]}" data-card-buy="{pr["name"]}" aria-label="Buy {pr["name"]} in {first.lower()} now">{I["bag"]} Buy now</a>'
+    else:
+        swatches = f'''<div class="swatches" aria-label="Available in {' and '.join(c.lower() for c, _ in colors)}">{''.join(f'<span class="swatch swatch--{c.lower()}"></span>' for c, _ in colors)}</div>'''
+        action = f'<a class="btn btn--sm btn--wa" href="#" data-wa="{pr["full"]}">{I["wa"]} Ask on WhatsApp</a>'
     return f'''
       <article class="p-card" data-reveal>
         <a class="p-card__link" href="{href}" tabindex="-1" aria-hidden="true"></a>
@@ -137,12 +149,12 @@ def card(pr, i, p=""):
           <span class="p-card__cat">{pr['cat']}</span>
           <p class="p-card__desc">{pr['card_desc']}</p>
           <div class="p-card__foot">
-            {f'<div class="price"><small>Retail ref. (USD)</small><strong>{pr["price"]}</strong></div>' if pr["price"] else '<div class="price"><small>Pricing</small><strong>On request</strong></div>'}
-            <div class="swatches" aria-label="Available in {' and '.join(c.lower() for c, _ in PDP[pr['slug']]['colors'])}">{''.join(f'<span class="swatch swatch--{c.lower()}"></span>' for c, _ in PDP[pr['slug']]['colors'])}</div>
+            {f'<div class="price"><small>Price (USD)</small><strong>{pr["price"]}</strong></div>' if pr["price"] else '<div class="price"><small>Pricing</small><strong>On request</strong></div>'}
+            {swatches}
           </div>
           <div class="p-card__actions">
             <a class="btn btn--sm" href="{href}">View details {I['arrow']}</a>
-            <a class="btn btn--sm btn--wa" href="#" data-wa="{pr['full']}">{I['wa']} Ask on WhatsApp</a>
+            {action}
           </div>
         </div>
       </article>'''
@@ -300,7 +312,7 @@ def home():
             sw = "".join(f'<button class="dock__swatch" type="button" aria-pressed="{"true" if i == 0 else "false"}" aria-label="{h["name"]} in {c.lower()}" title="{c}" data-color="{c}" data-id="{shop[c]}" data-img="assets/img/products/{im}.webp" data-fit="{fits[im]}"><span class="swatch swatch--{c.lower()}"></span></button>' for i, (c, im) in enumerate(PDP[h["slug"]]["colors"]))
             info = f'<strong class="dock__price" data-price>{pr["price"]}</strong><small>Free delivery in Qatar</small>'
             first = next(iter(shop))
-            act = f'<a class="btn dock__buy" href="shop/?add-to-cart={shop[first]}" aria-label="Buy {h["name"]} in {first.lower()} now">{I["bag"]} Buy now</a>'
+            act = f'<a class="btn btn--crimson dock__buy" href="shop/?add-to-cart={shop[first]}" aria-label="Buy {h["name"]} in {first.lower()} now">{I["bag"]} Buy now</a>'
         else:
             sw = ""
             info = '<strong class="dock__price">On request</strong><small>Made for busy caf&eacute;s</small>'
