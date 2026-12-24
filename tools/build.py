@@ -64,7 +64,7 @@ PRODUCTS = [
  dict(slug="harmony", value="harmony", name="Harmony", title_html="Harmony",
       full="Bincoo Harmony Triple-Head Commercial Pour-Over Machine", cat="Commercial Pour-Over Machine", tag="Commercial",
       card_desc="Three brew heads, three touch screens and up to 90 cups an hour &mdash; automated pour-over for busy caf&eacute;s.",
-      price=None, main="po6-front", alt=None),
+      price=None, main="po6-front", card_img="po6-cut", alt=None),  # po6-cut: po6-front with its studio backdrop turned white
 ]
 BY_SLUG = {p["slug"]: p for p in PRODUCTS}
 
@@ -124,6 +124,7 @@ def img(name, p="", alt="", cls="", lazy=True, extra=""):
 def card(pr, i, p=""):
     href = f'{p}products/{pr["slug"]}.html'
     shop = SHOP.get(pr["slug"]); colors = PDP[pr["slug"]]["colors"]
+    main = pr.get("card_img", pr["main"])
     alt_img = ""
     if shop:
         # Second colour: shown when its swatch is picked; the Buy now link follows
@@ -139,9 +140,9 @@ def card(pr, i, p=""):
     return f'''
       <article class="p-card" data-reveal>
         <a class="p-card__link" href="{href}" tabindex="-1" aria-hidden="true"></a>
-        <div class="p-card__media"{photo_bg(pr["main"])}>
+        <div class="p-card__media"{photo_bg(main)}>
           <span class="p-card__tag">{pr['tag']}</span>
-          {img(pr["main"], p, pr["full"], "main" + (" is-photo" if is_photo(pr["main"]) else ""))}
+          {img(main, p, pr["full"], "main" + (" is-photo" if is_photo(main) else ""))}
           {alt_img}
         </div>
         <div class="p-card__body">
@@ -465,7 +466,7 @@ def home():
           <div style="display:grid;gap:22px">
             <h2 data-split>Four machines. <em>One standard</em> of precision.</h2>
           </div>
-          <p class="lead" data-reveal>Our launch line-up brings Bincoo&rsquo;s most advanced brewers to the region &mdash; from dual-boiler espresso to fully automatic pour-over and the triple-head Harmony for commercial service. Prices are retail references; final pricing is set by the authorized distributor in each market.</p>
+          <p class="lead" data-reveal>Our launch line-up brings Bincoo&rsquo;s most advanced brewers to the region &mdash; from dual-boiler espresso to fully automatic pour-over and the triple-head Harmony for commercial service. Order Lucid, Orchestra and Orbit online, with free delivery in Qatar. Harmony is priced on request.</p>
         </div>
         <div class="products-grid" data-stagger=".12">{cards}
         </div>
