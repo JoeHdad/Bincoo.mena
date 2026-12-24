@@ -286,7 +286,7 @@ def footer(p="", home=True):
       </div>
       <div class="footer__bottom">
         <span>&copy; <span data-year>2026</span> Bincoo MENA. All rights reserved.</span>
-        <span>Bincoo is a trademark of its respective owner. Prices are retail references in USD.</span>
+        <span>Bincoo is a trademark of its respective owner. Prices are in USD.</span>
       </div>
     </div>
     <div class="footer__giant" aria-hidden="true">Bincoo MENA</div>
@@ -404,7 +404,7 @@ def home():
 
     steps_data = [("Get in touch", "Tell us your country and what you&rsquo;re looking for &mdash; buying, or becoming a distributor."),
                   ("Meet your distributor", "We connect you with the authorized Bincoo distributor for your market."),
-                  ("Get pricing &amp; availability", "Your distributor shares final pricing, availability and delivery for your order."),
+                  ("Get pricing &amp; availability", "Our team confirms availability and delivery, and shares pricing for Harmony."),
                   ("Start brewing", "Set up with support from your distributor, backed by our regional team.")]
     steps = "".join(f'<div class="step" data-reveal><span class="step__n">0{k+1}</span><h3>{t}</h3><p>{d}</p></div>' for k, (t, d) in enumerate(steps_data))
 
