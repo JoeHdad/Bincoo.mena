@@ -351,6 +351,58 @@ const CONFIG = {
       : mailLink("Enquiry — Bincoo MENA", "Hello Bincoo MENA team,\n\nI'd like to find the authorized Bincoo distributor in my country, or discuss becoming one.\n\nName: \nCompany: \nCountry: ");
   });
 
+  /* ---------- Email chooser (computers) ----------
+     A mailto: link does nothing on a computer without a working mail app, and the page cannot
+     detect that. So offer webmail and copying too. Phones keep the plain link: it works there. */
+  const hasMouse = window.matchMedia("(hover: hover) and (pointer: fine)");
+  let mailMenu = null;
+  const openMail = (href) => {
+    if (!hasMouse.matches || typeof HTMLDialogElement !== "function") return false;
+    const url = new URL(href);
+    const to = decodeURIComponent(url.pathname);
+    const q = (k) => encodeURIComponent(new URLSearchParams(url.search.replace(/\+/g, "%2B")).get(k) || "");
+    if (!mailMenu) {
+      mailMenu = document.createElement("dialog");
+      mailMenu.className = "mail-menu";
+      mailMenu.setAttribute("aria-labelledby", "mail-menu-title");
+      mailMenu.innerHTML = `
+        <h2 id="mail-menu-title">Email us</h2>
+        <p class="mail-menu__to"></p>
+        <a data-m="gmail" target="_blank" rel="noopener">Open in Gmail</a>
+        <a data-m="outlook" target="_blank" rel="noopener">Open in Outlook.com</a>
+        <a data-m="app">Open my email app</a>
+        <button type="button" data-m="copy" aria-live="polite">Copy email address</button>
+        <button type="button" class="mail-menu__close" data-m="close">Close</button>`;
+      document.body.append(mailMenu);
+      mailMenu.addEventListener("click", async (e) => {
+        const el = e.target.closest("[data-m]");
+        if (!el) { if (e.target === mailMenu) mailMenu.close(); return; }
+        if (el.dataset.m !== "copy") { mailMenu.close(); return; }
+        const addr = $(".mail-menu__to", mailMenu);
+        try {
+          await navigator.clipboard.writeText(addr.textContent);
+          el.textContent = "Copied";
+        } catch (err) { // clipboard blocked: select it so Ctrl+C works
+          getSelection().selectAllChildren(addr);
+          el.textContent = "Press Ctrl+C to copy";
+        }
+      });
+    }
+    const item = (k) => $(`[data-m="${k}"]`, mailMenu);
+    $(".mail-menu__to", mailMenu).textContent = to;
+    item("gmail").href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${q("subject")}&body=${q("body")}`;
+    item("outlook").href = `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(to)}&subject=${q("subject")}&body=${q("body")}`;
+    item("app").href = href;
+    item("copy").textContent = "Copy email address";
+    mailMenu.showModal();
+    return true;
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="mailto:"]');
+    if (!a || a.closest(".mail-menu") || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (openMail(a.href)) e.preventDefault();
+  });
+
   /* ---------- Product page: gallery, options, lightbox ---------- */
   const pdp = $("[data-pdp]");
   if (pdp) {
@@ -542,7 +594,9 @@ const CONFIG = {
     $("[data-send-email]", form)?.addEventListener("click", () => {
       if (!validate()) return;
       const { text, company } = compose();
-      window.location.href = mailLink(`Inquiry — ${company}`, text);
+      const link = mailLink(`Inquiry — ${company}`, text);
+      if (openMail(link)) return;
+      window.location.href = link;
       if (status) status.textContent = "Opening your email app… your inquiry is ready to send.";
     });
   }

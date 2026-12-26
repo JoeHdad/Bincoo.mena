@@ -568,6 +568,15 @@ html:not(.js) .preloader { display: none; }
 .contact-item__icon--wa { color: var(--wa); }
 .contact-item small { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .contact-item strong { font-weight: 600; font-size: 1.02rem; }
+.mail-menu { margin: auto; width: min(380px, calc(100vw - 32px)); padding: 28px; border: 0; border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line), var(--shadow-lg); }
+.mail-menu[open] { display: grid; gap: 10px; }
+.mail-menu::backdrop { background: rgba(8, 7, 6, .6); }
+.mail-menu h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; line-height: 1.1; }
+.mail-menu__to { margin-bottom: 8px; color: var(--muted); overflow-wrap: anywhere; user-select: all; }
+.mail-menu [data-m] { display: grid; align-items: center; min-height: 48px; padding-inline: 18px; border-radius: var(--radius-sm); background: var(--bg-2); color: var(--ink); font: inherit; font-weight: 600; text-align: start; cursor: pointer; transition: box-shadow .3s; }
+.mail-menu [data-m]:hover { box-shadow: 0 0 0 1px var(--line-strong); }
+.mail-menu [data-m]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.mail-menu .mail-menu__close { background: none; color: var(--muted); text-align: center; }
 .contact-item > svg { width: 18px; height: 18px; color: var(--muted); }
 
 .form { padding: clamp(24px, 4vw, 48px); border-radius: var(--radius-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line), var(--shadow-lg); display: grid; gap: 22px; }
