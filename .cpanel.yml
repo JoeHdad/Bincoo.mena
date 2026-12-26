@@ -12,3 +12,5 @@ deployment:
     # Shop design (WordPress must-use plugin). Copied only if PHP accepts the file, so a typo can never break the shop.
     - export MUPATH=/home/bincoomena/public_html/shop/wp-content/mu-plugins/
     - /usr/local/bin/php -l wordpress/bincoo-shop.php && /bin/mkdir -p $MUPATH && /bin/cp -R wordpress/bincoo-shop wordpress/bincoo-shop.php $MUPATH
+    # One-time sale setup (sale prices + coupon 2027). It marks itself as done and never runs again.
+    - /usr/local/bin/php -l wordpress/bincoo-sale-setup.php && /bin/cp wordpress/bincoo-sale-setup.php $MUPATH
