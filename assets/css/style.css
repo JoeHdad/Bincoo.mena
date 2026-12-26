@@ -207,6 +207,7 @@ html:not(.js) .preloader { display: none; }
 }
 .topbar .container { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 38px; text-align: center; }
 .topbar .logo-kuvani { color: var(--bg); width: 58px; }
+.topbar__by { display: inline-flex; align-items: center; gap: 8px; }
 .topbar__dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); flex: none; }
 
 .header {
@@ -316,13 +317,17 @@ html:not(.js) .preloader { display: none; }
 .hero__slide.is-swapping { opacity: 0; transition: opacity .25s var(--ease); }
 
 /* Buy dock: a counter plate overlapping the tile, changing with the machine on show */
-.dock { position: relative; z-index: 3; display: grid; margin: -46px 22px 0; padding: 16px; padding-inline-start: 24px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-lg), 0 0 0 1px var(--line); overflow: hidden; }
+.dock { container-type: inline-size; position: relative; z-index: 3; display: grid; margin: -46px 22px 0; padding: 16px; padding-inline-start: 24px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-lg), 0 0 0 1px var(--line); overflow: hidden; }
 .dock__item { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 18px; opacity: 0; visibility: hidden; translate: 0 18px; transition: opacity .3s var(--ease), translate .3s var(--ease), visibility 0s .3s; }
 .dock__item.is-active { opacity: 1; visibility: visible; translate: 0 0; transition: opacity .5s var(--ease) .2s, translate .7s var(--ease-out) .2s, visibility 0s .2s; }
-.dock__info { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 12px; row-gap: 2px; min-width: 0; }
+@container (max-width: 390px) { /* narrow panel (small laptops, tablets): the button takes its own row */
+  .dock__item { grid-template-columns: 1fr auto; gap: 12px; }
+  .dock__item > .btn { grid-column: 1 / -1; }
+}
+.dock__info { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-width: 0; }
 .dock__name { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.1; }
-.dock__price { font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
-.dock__info small { grid-column: 1 / -1; font-size: .8rem; color: var(--muted); }
+.dock__price { white-space: nowrap; font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.dock__info small { flex-basis: 100%; font-size: .8rem; color: var(--muted); }
 .dock__swatches { display: flex; }
 .dock__swatch { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
 .dock__swatch .swatch { width: 26px; height: 26px; transition: outline-color .3s; outline: 2px solid transparent; outline-offset: 3px; }
@@ -419,7 +424,11 @@ html:not(.js) .preloader { display: none; }
 .p-card__name { font-family: var(--font-display); font-size: 1.75rem; line-height: 1.1; letter-spacing: -.015em; }
 .p-card__desc { color: var(--muted); font-size: .95rem; }
 .p-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
-.price { display: grid; gap: 2px; }
+.price { display: grid; gap: 2px; justify-items: start; }
+.price__row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+/* Sale: the old price struck through in a quiet tone, the saving as plain text. No badges. */
+.was { color: var(--muted); font-family: var(--font-sans); font-weight: 500; font-size: .95rem; text-decoration-thickness: 1px; font-variant-numeric: tabular-nums; }
+.save { color: var(--ink); font-size: .85rem; font-weight: 700; }
 .price small { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .price strong { font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; }
 .swatches { display: flex; gap: 6px; }
@@ -667,6 +676,9 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .pdp__price strong { font-family: var(--font-display); font-weight: 400; font-size: 2rem; line-height: 1; }
 .pdp__price small { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .pdp__price .trade { flex-basis: 100%; font-size: .92rem; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.pdp__price .trade--code { display: block; padding-inline-start: 15px; }
+.pdp__price .trade--code strong { font: inherit; font-weight: 800; }
+.pdp__price .trade--code::before { display: none; }
 .pdp__price .trade::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
 .opt { display: grid; gap: 12px; }
 .opt__label { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }

@@ -52,23 +52,38 @@ PRODUCTS = [
  dict(slug="lucid", value="lucid", name="Lucid", title_html="Lucid",
       full="Bincoo Lucid Smart Espresso Machine", cat="Smart Espresso Machine", tag="Flagship",
       card_desc="Dual-boiler espresso with a 3.4&Prime; touch screen, Bluetooth app control and 3&ndash;12 bar pressure profiling.",
-      price="$2,200", main="s2-black", alt="lucid-white"),
+      price="$1,944", was="$2,200", main="s2-black", alt="lucid-white"),
  dict(slug="orchestra", value="orchestra", name="Orchestra", title_html="Orchestra",
       full="Bincoo Orchestra Automatic Pour-Over Machine", cat="Grind &amp; Brew Pour-Over", tag="Grind &amp; Brew",
       card_desc="Grinds, blooms and pours on its own &mdash; barista-quality pour-over in about three minutes.",
-      price="$1,100", main="po-black", alt="po-white"),
+      price="$770", was="$1,100", main="po-black", alt="po-white"),
  dict(slug="orbit", value="orbit", name="Orbit", title_html="Orbit",
       full="Bincoo Orbit Automatic Pour-Over Brewer", cat="Automatic Pour-Over Brewer", tag="Compact",
       card_desc="Pro pour techniques, automated &mdash; PID heating from 40&ndash;95&nbsp;&deg;C and six brewing modes.",
-      price="$650", main="cp-black", alt=None),
+      price="$588", was="$650", main="cp-black", alt=None),
  dict(slug="harmony", value="harmony", name="Harmony", title_html="Harmony",
       full="Bincoo Harmony Triple-Head Commercial Pour-Over Machine", cat="Commercial Pour-Over Machine", tag="Commercial",
       card_desc="Three brew heads, three touch screens and up to 90 cups an hour &mdash; automated pour-over for busy caf&eacute;s.",
-      price=None, main="po6-front", card_img="po6-cut", alt=None),  # po6-cut: po6-front with its studio backdrop turned white
+      price="$9,600", was="$10,999", main="po6-front", card_img="po6-cut", alt=None),  # po6-cut: po6-front with its studio backdrop turned white
 ]
 BY_SLUG = {p["slug"]: p for p in PRODUCTS}
 
-# WooCommerce variation ids in /shop/, per colour (the first is the default). Harmony is quote-only.
+# Sale prices: "price" is what the customer pays, "was" the price before the sale. Keep both equal to
+# the Sale price and Regular price in WooCommerce, which is what the cart charges.
+def usd(s):
+    return int(s.replace("$", "").replace(",", ""))
+
+# Coupon shown across the site. It must exist in WooCommerce (Marketing > Coupons) with the same code and
+# percentage. When it ends there, set COUPON = None and rebuild: every mention goes away.
+COUPON = dict(code="2027", off="20%")
+
+def was_html(pr):
+    return f'<s class="was"><span class="sr-only">Was </span>{pr["was"]}</s>' if pr.get("was") else ""
+
+def save_html(pr):
+    return f'<span class="save">Save ${usd(pr["was"]) - usd(pr["price"]):,}</span>' if pr.get("was") else ""
+
+# WooCommerce variation ids in /shop/, per colour (the first is the default). Harmony is not in the shop: it is ordered through the team.
 SHOP = {"lucid": {"Black": 21, "White": 23}, "orchestra": {"Black": 25, "White": 27}, "orbit": {"Black": 29, "White": 31}}
 
 
@@ -150,7 +165,7 @@ def card(pr, i, p=""):
           <span class="p-card__cat">{pr['cat']}</span>
           <p class="p-card__desc">{pr['card_desc']}</p>
           <div class="p-card__foot">
-            {f'<div class="price"><small>Price (USD)</small><strong>{pr["price"]}</strong></div>' if pr["price"] else '<div class="price"><small>Pricing</small><strong>On request</strong></div>'}
+            {f'<div class="price"><small>Price (USD)</small><span class="price__row"><strong>{pr["price"]}</strong>{was_html(pr)}</span>{save_html(pr)}</div>' if pr["price"] else '<div class="price"><small>Pricing</small><strong>On request</strong></div>'}
             {swatches}
           </div>
           <div class="p-card__actions">
@@ -212,9 +227,9 @@ def header(p="", home=True):
   <div class="topbar">
     <div class="container">
       <span class="topbar__dot"></span>
-      <span>Official Bincoo MENA <span class="topbar__long">&middot; Hurry up and pre-order</span></span>
-      <span aria-hidden="true">&middot;</span>
-      <span style="display:inline-flex;align-items:center;gap:8px">Exclusively through {kuvani(p=p)}</span>
+      {f'<span><span class="topbar__long">Hurry up and pre-order: </span>{COUPON["off"]} off online with code <strong>{COUPON["code"]}</strong></span>' if COUPON else '<span>Official Bincoo MENA <span class="topbar__long">&middot; Hurry up and pre-order</span></span>'}
+      <span{' class="topbar__long"' if COUPON else ''} aria-hidden="true">&middot;</span>
+      <span class="topbar__by{' topbar__long' if COUPON else ''}">Exclusively through {kuvani(p=p)}</span>
     </div>
   </div>
 
@@ -311,12 +326,12 @@ def home():
         if shop:
             fits = {n: f for n, f, _ in PDP[h["slug"]]["thumbs"]}
             sw = "".join(f'<button class="dock__swatch" type="button" aria-pressed="{"true" if i == 0 else "false"}" aria-label="{h["name"]} in {c.lower()}" title="{c}" data-color="{c}" data-id="{shop[c]}" data-img="assets/img/products/{im}.webp" data-fit="{fits[im]}"><span class="swatch swatch--{c.lower()}"></span></button>' for i, (c, im) in enumerate(PDP[h["slug"]]["colors"]))
-            info = f'<strong class="dock__price" data-price>{pr["price"]}</strong><small>Free delivery in Qatar</small>'
+            info = f'<strong class="dock__price" data-price>{pr["price"]} {was_html(pr)}</strong><small>{save_html(pr) + " &middot; " if pr.get("was") else ""}Free delivery in Qatar</small>'
             first = next(iter(shop))
             act = f'<a class="btn btn--crimson dock__buy" href="shop/?add-to-cart={shop[first]}" aria-label="Buy {h["name"]} in {first.lower()} now">{I["bag"]} Buy now</a>'
         else:
             sw = ""
-            info = '<strong class="dock__price">On request</strong><small>Made for busy caf&eacute;s</small>'
+            info = f'<strong class="dock__price" data-price>{pr["price"]} {was_html(pr)}</strong><small>{save_html(pr) + " &middot; " if pr.get("was") else ""}Order through our team</small>'
             act = f'<a class="btn btn--wa" href="#" data-wa="{pr["full"]}">{I["wa"]} Ask on WhatsApp</a>'
         return f'<div class="dock__item{" is-active" if k == 0 else ""}"><div class="dock__info">{name}{info}</div><div class="dock__swatches">{sw}</div>{act}</div>'
     docks = "".join(dock(k, h) for k, h in enumerate(HERO))
@@ -404,7 +419,7 @@ def home():
 
     steps_data = [("Get in touch", "Tell us your country and what you&rsquo;re looking for &mdash; buying, or becoming a distributor."),
                   ("Choose how to buy", "Order online, or let us connect you with the authorized distributor in your market."),
-                  ("Get pricing &amp; availability", "Our team confirms availability and delivery, and shares pricing for Harmony."),
+                  ("Get pricing &amp; availability", "Our team confirms availability and delivery, and arranges Harmony orders."),
                   ("Start brewing", "Set up with support from our regional team or your distributor.")]
     steps = "".join(f'<div class="step" data-reveal><span class="step__n">0{k+1}</span><h3>{t}</h3><p>{d}</p></div>' for k, (t, d) in enumerate(steps_data))
 
@@ -466,7 +481,7 @@ def home():
           <div style="display:grid;gap:22px">
             <h2 data-split>Four machines. <em>One standard</em> of precision.</h2>
           </div>
-          <p class="lead" data-reveal>Our launch line-up brings Bincoo&rsquo;s most advanced brewers to the region &mdash; from dual-boiler espresso to fully automatic pour-over and the triple-head Harmony for commercial service. Order Lucid, Orchestra and Orbit online, with free delivery in Qatar. Harmony is priced on request.</p>
+          <p class="lead" data-reveal>Our launch line-up brings Bincoo&rsquo;s most advanced brewers to the region &mdash; from dual-boiler espresso to fully automatic pour-over and the triple-head Harmony for commercial service. Order Lucid, Orchestra and Orbit online, with free delivery in Qatar. Harmony is ordered through our team.{f" Add code <strong>{COUPON['code']}</strong> in the cart for an extra {COUPON['off']} off online orders." if COUPON else ""}</p>
         </div>
         <div class="products-grid" data-stagger=".12">{cards}
         </div>
@@ -872,8 +887,9 @@ def product_page(slug):
           <h1 class="pdp__title"><span data-split>{pr['title_html']}</span><span class="pdp__type" data-reveal>{pr['cat']}</span></h1>
           <p class="lead" data-reveal>{d['lead']}</p>
           <div class="pdp__price" data-reveal>
-            {f'<small data-price>Price (USD)</small><strong data-price data-price-value>{price_val}</strong>' if price_val else ''}
-            <span class="trade">{'Order online: free delivery in Qatar, international shipping quoted after your order' if price_val else 'Pricing on request through the authorized distributor in your market'}</span>
+            {f'<small data-price>Price (USD)</small><strong data-price data-price-value>{price_val}</strong>{f"<span data-price>{was_html(pr)}</span>{save_html(pr)}" if pr.get("was") else ""}' if price_val else ''}
+            <span class="trade">{'Order online: free delivery in Qatar, international shipping quoted after your order' if shop else 'Order through our team on WhatsApp or by email'}</span>
+            {f'<span class="trade trade--code">Extra {COUPON["off"]} off online with code <strong>{COUPON["code"]}</strong>, added in the cart</span>' if COUPON and shop else ''}
           </div>
           <div class="opt" data-option="color" data-reveal><span class="opt__label">Colour <span data-option-value="color"></span></span><div class="opt__row">{colors}</div></div>
           {configs}
@@ -967,13 +983,13 @@ def knowledge():
            "- Instagram: @bincoo.mena (KUVANI: @kuvani.co)",
            "",
            "## Prices",
-           "- Prices are retail reference prices in US dollars, for information only. Final pricing is set by the authorized distributor in each market.",
+           "- Prices are in US dollars. Online orders for Lucid, Orchestra and Orbit are charged the price shown. Harmony is not sold online: it is ordered through our team. Authorized distributors set their own pricing in their markets.",
            ""]
     for pr in PRODUCTS:
         d = PDP[pr["slug"]]
         out += [f"## {pr['name']} — {t(pr['cat'])}",
                 f"- Full name: {pr['full']}",
-                f"- Retail reference price: {pr['price']}" if pr["price"] else "- Price: on request only (do not quote a figure); pricing comes from the authorized distributor in each market",
+                f"- Price: {pr['price']}" + (f" (on sale, was {pr['was']})" if pr.get("was") else "") if pr["price"] else "- Price: on request only (do not quote a figure); pricing comes from the authorized distributor in each market",
                 f"- Page: {DOMAIN}/products/{pr['slug']}.html",
                 f"- Summary: {t(d['lead'])}",
                 f"- Colours: {', '.join(c for c, _ in d['colors'])}"]

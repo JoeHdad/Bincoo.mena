@@ -11,11 +11,11 @@
 - Instagram: @bincoo.mena (KUVANI: @kuvani.co)
 
 ## Prices
-- Prices are retail reference prices in US dollars, for information only. Final pricing is set by the authorized distributor in each market.
+- Prices are in US dollars. Online orders for Lucid, Orchestra and Orbit are charged the price shown. Harmony is not sold online: it is ordered through our team. Authorized distributors set their own pricing in their markets.
 
 ## Lucid — Smart Espresso Machine
 - Full name: Bincoo Lucid Smart Espresso Machine
-- Retail reference price: $2,200
+- Price: $1,944 (on sale, was $2,200)
 - Page: https://bincoo-mena.com/products/lucid.html
 - Summary: A dual-control espresso machine with a 3.4-inch HD touch screen and Bluetooth app, triple pumps and dual instant boilers, a 58 mm professional group head and fully adjustable pressure, temperature and flow.
 - Colours: Black, White
@@ -45,7 +45,7 @@
 
 ## Orchestra — Grind & Brew Pour-Over
 - Full name: Bincoo Orchestra Automatic Pour-Over Machine
-- Retail reference price: $1,100
+- Price: $770 (on sale, was $1,100)
 - Page: https://bincoo-mena.com/products/orchestra.html
 - Summary: A fully automatic grind-and-brew pour-over machine. A 38 mm six-star steel burr grinds fresh, then multi-stage water flow blooms, pours and drips with barista precision — controlled from a 4.3-inch HD touch screen.
 - Colours: Black, White
@@ -75,7 +75,7 @@
 
 ## Orbit — Automatic Pour-Over Brewer
 - Full name: Bincoo Orbit Automatic Pour-Over Brewer
-- Retail reference price: $650
+- Price: $588 (on sale, was $650)
 - Page: https://bincoo-mena.com/products/orbit.html
 - Summary: An automatic pour-over brewer that reproduces professional hand-pour techniques. PID heating from 40–95 °C, six preset brewing modes, a dynamic brewing system and automatic water supply for non-stop service.
 - Colours: Black, White
@@ -101,7 +101,7 @@
 
 ## Harmony — Commercial Pour-Over Machine
 - Full name: Bincoo Harmony Triple-Head Commercial Pour-Over Machine
-- Price: on request only (do not quote a figure); pricing comes from the authorized distributor in each market
+- Price: $9,600 (on sale, was $10,999)
 - Page: https://bincoo-mena.com/products/harmony.html
 - Summary: A commercial automatic pour-over machine with three independent brew heads, three colour touch screens and programmable multi-stage pouring — built for specialty cafés, roasteries, hotels, restaurants and high-volume coffee service.
 - Colours: Black
