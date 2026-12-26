@@ -212,7 +212,7 @@ def header(p="", home=True):
   <div class="topbar">
     <div class="container">
       <span class="topbar__dot"></span>
-      <span>Official Bincoo MENA <span class="topbar__long">&middot; Free delivery in Qatar</span></span>
+      <span>Official Bincoo MENA <span class="topbar__long">&middot; Hurry up and pre-order</span></span>
       <span aria-hidden="true">&middot;</span>
       <span style="display:inline-flex;align-items:center;gap:8px">Exclusively through {kuvani(p=p)}</span>
     </div>
@@ -230,7 +230,7 @@ def header(p="", home=True):
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark theme" aria-pressed="false">
           <span class="theme-toggle__knob"></span>{I['sun']}{I['moon']}
         </button>
-        <a class="btn btn--sm" href="{base}#inquiry">Find a distributor</a>
+        <a class="btn btn--sm" href="{base}#collection">Shop now</a>
         <a class="header__wa" href="https://wa.me/{WA}" data-wa="" aria-label="Ask on WhatsApp">{I['wa']}</a>
         <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
       </div>
@@ -524,7 +524,7 @@ def home():
 
         <div class="section-head section-head--split" style="margin-top:clamp(90px,12vw,150px)">
           <div style="display:grid;gap:22px">
-            <h2 data-split>A partner, <em>not a checkout.</em></h2>
+            <h2 data-split>A partner, <em>not just a checkout.</em></h2>
           </div>
           <p class="lead" data-reveal>Every account is handled personally by our team &mdash; from the first inquiry to delivery and beyond.</p>
         </div>

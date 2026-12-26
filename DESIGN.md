@@ -214,7 +214,7 @@ A fixed film-grain overlay (opacity 0.035 light, 0.05 dark) adds a faint tactile
 
 **Cart and checkout.** WooCommerce pages use the same tokens through `assets/css/shop.css`, loaded by `wordpress/bincoo-shop.php` (design only; no prices, orders or payment). Slim header with logo and WhatsApp, open form on the page background, one surface plate for the totals, crimson pill for the main action. Preview with `python tools/shop_preview.py`; it cannot place orders.
 
-**Button labels.** One label per behaviour: "Find a distributor" always goes to the contact form; anything that opens WhatsApp says so ("Ask on WhatsApp") and is green.
+**Button labels.** One label per behaviour: "Shop now" (header) goes to the machine cards; "Find a distributor" always goes to the contact form; anything that opens WhatsApp says so ("Ask on WhatsApp") and is green.
 
 **Chat assistant (signature).** A round launcher bottom-right (52px on phones, turning ivory over the dark footer) opens a panel with a crimson italic "B" avatar. Assistant messages are surface bubbles with a hairline; user messages are ink bubbles. Errors get a crimson-tinted edge and a WhatsApp fallback button.
 
