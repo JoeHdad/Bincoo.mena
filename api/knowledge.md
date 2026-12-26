@@ -11,11 +11,12 @@
 - Instagram: @bincoo.mena (KUVANI: @kuvani.co)
 
 ## Prices
-- Prices are in US dollars. Online orders for Lucid, Orchestra and Orbit are charged the price shown. Harmony is not sold online: it is ordered through our team. Authorized distributors set their own pricing in their markets.
+- Prices are in US dollars. Every machine can be ordered online, and online orders are charged the price shown. Authorized distributors set their own pricing in their markets.
+- Discount code 2027: an extra 20% off the sale price of any machine, until 10 January 2027 (Qatar time). The customer adds it in the cart.
 
 ## Lucid — Smart Espresso Machine
 - Full name: Bincoo Lucid Smart Espresso Machine
-- Price: $1,944 (on sale, was $2,200)
+- Price: $1,944 (sale price; the regular price is $2,200)
 - Page: https://bincoo-mena.com/products/lucid.html
 - Summary: A dual-control espresso machine with a 3.4-inch HD touch screen and Bluetooth app, triple pumps and dual instant boilers, a 58 mm professional group head and fully adjustable pressure, temperature and flow.
 - Colours: Black, White
@@ -45,7 +46,7 @@
 
 ## Orchestra — Grind & Brew Pour-Over
 - Full name: Bincoo Orchestra Automatic Pour-Over Machine
-- Price: $770 (on sale, was $1,100)
+- Price: $770 (sale price; the regular price is $1,100)
 - Page: https://bincoo-mena.com/products/orchestra.html
 - Summary: A fully automatic grind-and-brew pour-over machine. A 38 mm six-star steel burr grinds fresh, then multi-stage water flow blooms, pours and drips with barista precision — controlled from a 4.3-inch HD touch screen.
 - Colours: Black, White
@@ -75,7 +76,7 @@
 
 ## Orbit — Automatic Pour-Over Brewer
 - Full name: Bincoo Orbit Automatic Pour-Over Brewer
-- Price: $588 (on sale, was $650)
+- Price: $588 (sale price; the regular price is $650)
 - Page: https://bincoo-mena.com/products/orbit.html
 - Summary: An automatic pour-over brewer that reproduces professional hand-pour techniques. PID heating from 40–95 °C, six preset brewing modes, a dynamic brewing system and automatic water supply for non-stop service.
 - Colours: Black, White
@@ -101,7 +102,7 @@
 
 ## Harmony — Commercial Pour-Over Machine
 - Full name: Bincoo Harmony Triple-Head Commercial Pour-Over Machine
-- Price: $9,600 (on sale, was $10,999)
+- Price: $9,600 (sale price; the regular price is $10,999)
 - Page: https://bincoo-mena.com/products/harmony.html
 - Summary: A commercial automatic pour-over machine with three independent brew heads, three colour touch screens and programmable multi-stage pouring — built for specialty cafés, roasteries, hotels, restaurants and high-volume coffee service.
 - Colours: Black
@@ -142,7 +143,7 @@
 
 ## Frequently asked questions
 - Q: Can individuals buy from Bincoo MENA?
-  A: Yes. The Lucid, Orchestra and Orbit can be ordered online from their product pages and shipped to any country. Delivery is free in Qatar; for other countries, our team confirms the shipping cost after your order. You can also buy through the authorized distributor in your market — contact us and we’ll connect you.
+  A: Yes. Every machine can be ordered online from its product page and shipped to any country. For orders outside Qatar, our team confirms the shipping cost after your order. You can also buy through the authorized distributor in your market — contact us and we’ll connect you.
 - Q: How do I get pricing?
   A: Prices on this site are in USD, and online orders are charged the price shown. Authorized distributors set their own pricing in their markets — contact us and we’ll connect you.
 - Q: Which countries do you cover?
@@ -150,7 +151,7 @@
 - Q: How can I become an authorized distributor?
   A: Contact us with your company details and the market you cover. Distributor terms, including minimum orders, depend on the product and the market, and our team will walk you through them.
 - Q: Are there shipping fees?
-  A: Online orders are delivered free within Qatar. For other countries, our team confirms the shipping cost after your order. When you buy through a distributor, delivery is arranged by the distributor.
+  A: For orders within Qatar, any delivery cost is shown at checkout, before you pay. For other countries, our team confirms the shipping cost after your order. When you buy through a distributor, delivery is arranged by the distributor.
 - Q: Which versions are available?
   A: The Lucid, Orchestra and Orbit come in black or white. The Harmony commercial machine comes in black.
 - Q: What power supply do the machines use?

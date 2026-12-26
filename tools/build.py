@@ -73,18 +73,27 @@ BY_SLUG = {p["slug"]: p for p in PRODUCTS}
 def usd(s):
     return int(s.replace("$", "").replace(",", ""))
 
-# Coupon shown across the site. It must exist in WooCommerce (Marketing > Coupons) with the same code and
-# percentage. When it ends there, set COUPON = None and rebuild: every mention goes away.
+# Coupon shown across the site. It must exist in WooCommerce (Marketing > Coupons) with the same code and percentage.
 COUPON = dict(code="2027", off="20%")
+
+# The coupon ends at this moment. WooCommerce has its own expiry date (Marketing > Coupons); change both together.
+# The page carries both versions and switches by itself (class "coupon-over" on <html>). Once it has passed, set
+# COUPON = None and rebuild. The sale prices have no end date.
+COUPON_END = "2027-01-10T23:59:59+03:00"
+COUPON_END_TEXT = "10&nbsp;January"
+
+def coupon(on, off=""):
+    """on: shown until COUPON_END; off: shown after it."""
+    return f'<span class="coupon-on">{on}</span>' + (f'<span class="coupon-off">{off}</span>' if off else "")
 
 def was_html(pr):
     return f'<s class="was"><span class="sr-only">Was </span>{pr["was"]}</s>' if pr.get("was") else ""
 
-def save_html(pr):
-    return f'<span class="save">Save ${usd(pr["was"]) - usd(pr["price"]):,}</span>' if pr.get("was") else ""
+def save_html(pr, after=""):
+    return f'<span class="save">Save ${usd(pr["was"]) - usd(pr["price"]):,}</span>{after}' if pr.get("was") else ""
 
-# WooCommerce variation ids in /shop/, per colour (the first is the default). Harmony is not in the shop: it is ordered through the team.
-SHOP = {"lucid": {"Black": 21, "White": 23}, "orchestra": {"Black": 25, "White": 27}, "orbit": {"Black": 29, "White": 31}}
+# WooCommerce ids in /shop/, per colour (the first is the default): variations, or the product itself for Harmony, which has one colour.
+SHOP = {"lucid": {"Black": 21, "White": 23}, "orchestra": {"Black": 25, "White": 27}, "orbit": {"Black": 29, "White": 31}, "harmony": {"Black": 39}}
 
 
 HERO = [
@@ -98,11 +107,11 @@ HERO = [
       chips=[(I["screen"], "3 heads &middot; 3 touch screens"), ("90", "cups per hour"), (I["gauge"], "PID 80&ndash;96 &deg;C")]),
 ]
 
-FAQS = [("Can individuals buy from Bincoo MENA?", "Yes. The Lucid, Orchestra and Orbit can be ordered online from their product pages and shipped to any country. Delivery is free in Qatar; for other countries, our team confirms the shipping cost after your order. You can also buy through the authorized distributor in your market &mdash; contact us and we&rsquo;ll connect you."),
+FAQS = [("Can individuals buy from Bincoo MENA?", "Yes. Every machine can be ordered online from its product page and shipped to any country. For orders outside Qatar, our team confirms the shipping cost after your order. You can also buy through the authorized distributor in your market &mdash; contact us and we&rsquo;ll connect you."),
         ("How do I get pricing?", "Prices on this site are in USD, and online orders are charged the price shown. Authorized distributors set their own pricing in their markets &mdash; contact us and we&rsquo;ll connect you."),
         ("Which countries do you cover?", "Bincoo MENA covers the Middle East &amp; North Africa. Tell us your country and we&rsquo;ll point you to the authorized distributor there, or talk about distribution if there isn&rsquo;t one yet."),
         ("How can I become an authorized distributor?", "Contact us with your company details and the market you cover. Distributor terms, including minimum orders, depend on the product and the market, and our team will walk you through them."),
-        ("Are there shipping fees?", "Online orders are delivered free within Qatar. For other countries, our team confirms the shipping cost after your order. When you buy through a distributor, delivery is arranged by the distributor."),
+        ("Are there shipping fees?", "For orders within Qatar, any delivery cost is shown at checkout, before you pay. For other countries, our team confirms the shipping cost after your order. When you buy through a distributor, delivery is arranged by the distributor."),
         ("Which versions are available?", "The Lucid, Orchestra and Orbit come in black or white. The Harmony commercial machine comes in black."),
         ("What power supply do the machines use?", "The Lucid and Orchestra run on 220&nbsp;V / 50&nbsp;Hz. The Harmony needs 220&ndash;240&nbsp;V, 50&ndash;60&nbsp;Hz on a dedicated 16&nbsp;A circuit (3400&nbsp;W). Your distributor can confirm the requirements for your market.")]
 
@@ -141,16 +150,19 @@ def card(pr, i, p=""):
     shop = SHOP.get(pr["slug"]); colors = PDP[pr["slug"]]["colors"]
     main = pr.get("card_img", pr["main"])
     alt_img = ""
-    if shop:
+    if shop and len(colors) > 1:
         # Second colour: shown when its swatch is picked; the Buy now link follows
         white = dict(colors)["White"]; fits = {n: f for n, f, _ in PDP[pr["slug"]]["thumbs"]}
         alt_img = img(white, p, f'{pr["name"]} in white', "alt" + (" is-scene" if fits[white] == "cover" else ""))
         first = next(iter(shop))
         swatches = '<div class="p-card__swatches" role="group" aria-label="Colour">' + "".join(
             f'<button class="dock__swatch" type="button" aria-pressed="{"true" if c == first else "false"}" aria-label="{pr["name"]} in {c.lower()}" title="{c}" data-color="{c}" data-id="{shop[c]}"><span class="swatch swatch--{c.lower()}"></span></button>' for c, _ in colors) + "</div>"
-        action = f'<a class="btn btn--sm btn--crimson" href="{p}shop/?add-to-cart={shop[first]}" data-card-buy="{pr["name"]}" aria-label="Buy {pr["name"]} in {first.lower()} now">{I["bag"]} Buy now</a>'
     else:
         swatches = f'''<div class="swatches" aria-label="Available in {' and '.join(c.lower() for c, _ in colors)}">{''.join(f'<span class="swatch swatch--{c.lower()}"></span>' for c, _ in colors)}</div>'''
+    if shop:
+        first = next(iter(shop))
+        action = f'<a class="btn btn--sm btn--crimson" href="{p}shop/?add-to-cart={shop[first]}" data-card-buy="{pr["name"]}" aria-label="Buy {pr["name"]} in {first.lower()} now">{I["bag"]} Buy now</a>'
+    else:
         action = f'<a class="btn btn--sm btn--wa" href="#" data-wa="{pr["full"]}">{I["wa"]} Ask on WhatsApp</a>'
     return f'''
       <article class="p-card" data-reveal>
@@ -199,7 +211,7 @@ def head(title, desc, path, p="", og="assets/img/og.jpg", jsonld=None):
   <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
   <link rel="manifest" href="{p}site.webmanifest">
-  <script>(function(){{var d=document.documentElement;d.classList.add('js');try{{var t=localStorage.getItem('bm-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);if(sessionStorage.getItem('bm-visited'))d.classList.add('skip-preloader');}}catch(e){{}}}})();</script>
+  <script>(function(){{var d=document.documentElement;d.classList.add('js');if(Date.now()>Date.parse('{COUPON_END}'))d.classList.add('coupon-over');try{{var t=localStorage.getItem('bm-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);if(sessionStorage.getItem('bm-visited'))d.classList.add('skip-preloader');}}catch(e){{}}}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400;500;600;700;800&display=swap">
@@ -207,6 +219,8 @@ def head(title, desc, path, p="", og="assets/img/og.jpg", jsonld=None):
 </head>'''
 
 NAV = [("Collection", "#collection"), ("Distributors", "#business"), ("About", "#about"), ("FAQ", "#faq"), ("Contact", "#inquiry")]
+
+TOPBAR = '<span>Official Bincoo MENA <span class="topbar__long">&middot; Hurry up and pre-order</span></span>'
 
 def header(p="", home=True):
     base = "" if home else f"{p}"
@@ -227,9 +241,9 @@ def header(p="", home=True):
   <div class="topbar">
     <div class="container">
       <span class="topbar__dot"></span>
-      {f'<span><span class="topbar__long">Hurry up and pre-order: </span>{COUPON["off"]} off online with code <strong>{COUPON["code"]}</strong></span>' if COUPON else '<span>Official Bincoo MENA <span class="topbar__long">&middot; Hurry up and pre-order</span></span>'}
-      <span{' class="topbar__long"' if COUPON else ''} aria-hidden="true">&middot;</span>
-      <span class="topbar__by{' topbar__long' if COUPON else ''}">Exclusively through {kuvani(p=p)}</span>
+      {coupon(f'<span><span class="topbar__long">Hurry up and pre-order: </span>{COUPON["off"]} off with code <strong>{COUPON["code"]}</strong> until {COUPON_END_TEXT}</span>', TOPBAR) if COUPON else TOPBAR}
+      <span class="topbar__sep{' is-coupon' if COUPON else ''}" aria-hidden="true">&middot;</span>
+      <span class="topbar__by{' is-coupon' if COUPON else ''}">Exclusively through {kuvani(p=p)}</span>
     </div>
   </div>
 
@@ -325,13 +339,13 @@ def home():
         name = f'<a class="dock__name" href="products/{h["slug"]}.html">{h["name"]}</a>'
         if shop:
             fits = {n: f for n, f, _ in PDP[h["slug"]]["thumbs"]}
-            sw = "".join(f'<button class="dock__swatch" type="button" aria-pressed="{"true" if i == 0 else "false"}" aria-label="{h["name"]} in {c.lower()}" title="{c}" data-color="{c}" data-id="{shop[c]}" data-img="assets/img/products/{im}.webp" data-fit="{fits[im]}"><span class="swatch swatch--{c.lower()}"></span></button>' for i, (c, im) in enumerate(PDP[h["slug"]]["colors"]))
-            info = f'<strong class="dock__price" data-price>{pr["price"]} {was_html(pr)}</strong><small>{save_html(pr) + " &middot; " if pr.get("was") else ""}Free delivery in Qatar</small>'
+            sw = "".join(f'<button class="dock__swatch" type="button" aria-pressed="{"true" if i == 0 else "false"}" aria-label="{h["name"]} in {c.lower()}" title="{c}" data-color="{c}" data-id="{shop[c]}" data-img="assets/img/products/{im}.webp" data-fit="{fits[im]}"><span class="swatch swatch--{c.lower()}"></span></button>' for i, (c, im) in enumerate(PDP[h["slug"]]["colors"])) if len(shop) > 1 else ""
+            info = f'<strong class="dock__price" data-price>{pr["price"]} {was_html(pr)}</strong><small>{save_html(pr, " &middot; ")}Hurry up and pre-order</small>'
             first = next(iter(shop))
             act = f'<a class="btn btn--crimson dock__buy" href="shop/?add-to-cart={shop[first]}" aria-label="Buy {h["name"]} in {first.lower()} now">{I["bag"]} Buy now</a>'
         else:
             sw = ""
-            info = f'<strong class="dock__price" data-price>{pr["price"]} {was_html(pr)}</strong><small>{save_html(pr) + " &middot; " if pr.get("was") else ""}Order through our team</small>'
+            info = f'<strong class="dock__price" data-price>{pr["price"]} {was_html(pr)}</strong><small>{save_html(pr, " &middot; ")}Order through our team</small>'
             act = f'<a class="btn btn--wa" href="#" data-wa="{pr["full"]}">{I["wa"]} Ask on WhatsApp</a>'
         return f'<div class="dock__item{" is-active" if k == 0 else ""}"><div class="dock__info">{name}{info}</div><div class="dock__swatches">{sw}</div>{act}</div>'
     docks = "".join(dock(k, h) for k, h in enumerate(HERO))
@@ -414,12 +428,12 @@ def home():
             ("A direct line to our team", "Talk to real people on WhatsApp or email. Fast answers, clear terms, no call centres."),
             ("Regional focus", "Dedicated to the Middle East &amp; North Africa, from the Gulf and the Levant to North Africa."),
             ("Genuine Bincoo products", "Official machines exactly as the brand designed them, supplied through the authorised channel."),
-            ("Online or through a distributor", "Order Lucid, Orchestra and Orbit online, or buy through the authorized distributor in your market.")]
+            ("Online or through a distributor", "Order any machine online, or buy through the authorized distributor in your market.")]
     benefits = "".join(f'<div class="benefit" data-reveal><h3>{t}</h3><p>{d}</p></div>' for k, (t, d) in enumerate(bens))
 
     steps_data = [("Get in touch", "Tell us your country and what you&rsquo;re looking for &mdash; buying, or becoming a distributor."),
                   ("Choose how to buy", "Order online, or let us connect you with the authorized distributor in your market."),
-                  ("Get pricing &amp; availability", "Our team confirms availability and delivery, and arranges Harmony orders."),
+                  ("Get pricing &amp; availability", "Our team confirms availability and delivery."),
                   ("Start brewing", "Set up with support from our regional team or your distributor.")]
     steps = "".join(f'<div class="step" data-reveal><span class="step__n">0{k+1}</span><h3>{t}</h3><p>{d}</p></div>' for k, (t, d) in enumerate(steps_data))
 
@@ -481,7 +495,7 @@ def home():
           <div style="display:grid;gap:22px">
             <h2 data-split>Four machines. <em>One standard</em> of precision.</h2>
           </div>
-          <p class="lead" data-reveal>Our launch line-up brings Bincoo&rsquo;s most advanced brewers to the region &mdash; from dual-boiler espresso to fully automatic pour-over and the triple-head Harmony for commercial service. Order Lucid, Orchestra and Orbit online, with free delivery in Qatar. Harmony is ordered through our team.{f" Add code <strong>{COUPON['code']}</strong> in the cart for an extra {COUPON['off']} off online orders." if COUPON else ""}</p>
+          <p class="lead" data-reveal>Our launch line-up brings Bincoo&rsquo;s most advanced brewers to the region &mdash; from dual-boiler espresso to fully automatic pour-over and the triple-head Harmony for commercial service. Order any of them online.{coupon(f" Add code <strong>{COUPON['code']}</strong> in the cart for an extra {COUPON['off']} off, until {COUPON_END_TEXT}.") if COUPON else ""}</p>
         </div>
         <div class="products-grid" data-stagger=".12">{cards}
         </div>
@@ -560,7 +574,7 @@ def home():
         <div class="about__body">
           <h2 data-split>The official home of Bincoo <em>in the region.</em></h2>
           <p class="lead" data-reveal>Bincoo designs smart coffee machines and brewing tools that let everyone who loves coffee become their own barista. Bincoo MENA brings that range to the Middle East &amp; North Africa &mdash; operated exclusively by KUVANI.</p>
-          <p class="lead" data-reveal>Bincoo MENA works through authorized distributors in each market, backing them with genuine Bincoo machines, partner pricing and hands-on support. You can also order online, with free delivery in Qatar and international shipping quoted after your order.</p>
+          <p class="lead" data-reveal>Bincoo MENA works through authorized distributors in each market, backing them with genuine Bincoo machines, partner pricing and hands-on support. You can also order online, with international shipping quoted after your order.</p>
           <div class="notice" data-reveal>{I['briefcase']}<div><strong>Online or through a distributor</strong><p>Order online from any country, or buy through the authorized distributor in your market. Contact us to find one, or to become one.</p></div></div>
           <blockquote class="quote" data-reveal>&ldquo;Coffee, reimagined. Smart machines. Exceptional brewing.&rdquo;<cite>Bincoo MENA</cite></blockquote>
         </div>
@@ -888,8 +902,8 @@ def product_page(slug):
           <p class="lead" data-reveal>{d['lead']}</p>
           <div class="pdp__price" data-reveal>
             {f'<small data-price>Price (USD)</small><strong data-price data-price-value>{price_val}</strong>{f"<span data-price>{was_html(pr)}</span>{save_html(pr)}" if pr.get("was") else ""}' if price_val else ''}
-            <span class="trade">{'Order online: free delivery in Qatar, international shipping quoted after your order' if shop else 'Order through our team on WhatsApp or by email'}</span>
-            {f'<span class="trade trade--code">Extra {COUPON["off"]} off online with code <strong>{COUPON["code"]}</strong>, added in the cart</span>' if COUPON and shop else ''}
+            <span class="trade">{'Order online: international shipping quoted after your order' if shop else 'Order through our team on WhatsApp or by email'}</span>
+            {coupon(f'<span class="trade trade--code">Extra {COUPON["off"]} off with code <strong>{COUPON["code"]}</strong>, added in the cart. Ends {COUPON_END_TEXT}.</span>') if COUPON and shop else ''}
           </div>
           <div class="opt" data-option="color" data-reveal><span class="opt__label">Colour <span data-option-value="color"></span></span><div class="opt__row">{colors}</div></div>
           {configs}
@@ -983,13 +997,14 @@ def knowledge():
            "- Instagram: @bincoo.mena (KUVANI: @kuvani.co)",
            "",
            "## Prices",
-           "- Prices are in US dollars. Online orders for Lucid, Orchestra and Orbit are charged the price shown. Harmony is not sold online: it is ordered through our team. Authorized distributors set their own pricing in their markets.",
+           "- Prices are in US dollars. Every machine can be ordered online, and online orders are charged the price shown. Authorized distributors set their own pricing in their markets.",
+           *([f"- Discount code {COUPON['code']}: an extra {COUPON['off']} off the sale price of any machine, until 10 January 2027 (Qatar time). The customer adds it in the cart."] if COUPON else []),
            ""]
     for pr in PRODUCTS:
         d = PDP[pr["slug"]]
         out += [f"## {pr['name']} — {t(pr['cat'])}",
                 f"- Full name: {pr['full']}",
-                f"- Price: {pr['price']}" + (f" (on sale, was {pr['was']})" if pr.get("was") else "") if pr["price"] else "- Price: on request only (do not quote a figure); pricing comes from the authorized distributor in each market",
+                f"- Price: {pr['price']}" + (f" (sale price; the regular price is {pr['was']})" if pr.get("was") else "") if pr["price"] else "- Price: on request only (do not quote a figure); pricing comes from the authorized distributor in each market",
                 f"- Page: {DOMAIN}/products/{pr['slug']}.html",
                 f"- Summary: {t(d['lead'])}",
                 f"- Colours: {', '.join(c for c, _ in d['colors'])}"]

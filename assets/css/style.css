@@ -207,6 +207,10 @@ html:not(.js) .preloader { display: none; }
 }
 .topbar .container { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 38px; text-align: center; }
 .topbar .logo-kuvani { color: var(--bg); width: 58px; }
+/* Coupon: both versions are in the page; the head script adds .coupon-over once the code has expired */
+.coupon-on, .coupon-over .coupon-off { display: contents; }
+.coupon-off, .coupon-over .coupon-on { display: none; }
+
 .topbar__by { display: inline-flex; align-items: center; gap: 8px; }
 .topbar__dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); flex: none; }
 
@@ -823,7 +827,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 }
 @media (max-width: 600px) {
   .topbar .container { font-size: .75rem; gap: 8px; }
-  .topbar__long { display: none; }
+  .topbar__long, html:not(.coupon-over) .topbar .is-coupon { display: none; }
   .brand { gap: 10px; }
   .brand__divider { height: 22px; }
   .brand__mena { letter-spacing: .24em; }
