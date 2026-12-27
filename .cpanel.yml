@@ -3,14 +3,18 @@
 # cPanel account: bincoomena
 # api/ and .htaccess are NOT copied for now: the server has newer versions (shop + chatbot changes made
 # directly in cPanel). Bring those files into this repo first, then add them back below.
+# PAUSED 27 Dec 2026: the pages were changed directly on the server (Buy now -> buy.php). Copying them from here
+# would undo that. Bring those pages into this repo first, then remove the word PAUSED below.
 deployment:
   tasks:
     - export DEPLOYPATH=/home/bincoomena/public_html/
-    - /bin/cp -R index.html 404.html robots.txt sitemap.xml site.webmanifest $DEPLOYPATH
-    - /bin/cp -R favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png $DEPLOYPATH
-    - /bin/cp -R assets products $DEPLOYPATH
+    # PAUSED - /bin/cp -R index.html 404.html robots.txt sitemap.xml site.webmanifest $DEPLOYPATH
+    # PAUSED - /bin/cp -R favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png $DEPLOYPATH
+    # PAUSED - /bin/cp -R assets products $DEPLOYPATH
     # Shop design (WordPress must-use plugin). Copied only if PHP accepts the file, so a typo can never break the shop.
     - export MUPATH=/home/bincoomena/public_html/shop/wp-content/mu-plugins/
-    - /usr/local/bin/php -l wordpress/bincoo-shop.php && /bin/mkdir -p $MUPATH && /bin/cp -R wordpress/bincoo-shop wordpress/bincoo-shop.php $MUPATH
+    # PAUSED - /usr/local/bin/php -l wordpress/bincoo-shop.php && /bin/mkdir -p $MUPATH && /bin/cp -R wordpress/bincoo-shop wordpress/bincoo-shop.php $MUPATH
     # One-time sale setup (sale prices + coupon 2027). It marks itself as done and never runs again.
-    - /usr/local/bin/php -l wordpress/bincoo-sale-setup.php && /bin/cp wordpress/bincoo-sale-setup.php $MUPATH
+    # PAUSED - /usr/local/bin/php -l wordpress/bincoo-sale-setup.php && /bin/cp wordpress/bincoo-sale-setup.php $MUPATH
+    # Payment and sign-in protection (see the notes in the file). Same rule: copied only if PHP accepts it.
+    - /usr/local/bin/php -l wordpress/bincoo-security.php && /bin/cp wordpress/bincoo-security.php $MUPATH
