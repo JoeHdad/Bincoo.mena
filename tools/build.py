@@ -93,7 +93,7 @@ def save_html(pr, after=""):
     return f'<span class="save">Save ${usd(pr["was"]) - usd(pr["price"]):,}</span>{after}' if pr.get("was") else ""
 
 # WooCommerce ids in /shop/, per colour (the first is the default): variations, or the product itself for Harmony, which has one colour.
-SHOP = {"lucid": {"Black": 21, "White": 23}, "orchestra": {"Black": 25, "White": 27}, "orbit": {"Black": 29, "White": 31}, "harmony": {"Black": 39}}
+SHOP = {"lucid": {"Black": "lucid-black", "White": "lucid-white"}, "orchestra": {"Black": "orchestra-black", "White": "orchestra-white"}, "orbit": {"Black": "orbit-black", "White": "orbit-white"}, "harmony": {"Black": "harmony"}}  # names from the ITEMS list in buy.php
 
 
 HERO = [
@@ -161,7 +161,7 @@ def card(pr, i, p=""):
         swatches = f'''<div class="swatches" aria-label="Available in {' and '.join(c.lower() for c, _ in colors)}">{''.join(f'<span class="swatch swatch--{c.lower()}"></span>' for c, _ in colors)}</div>'''
     if shop:
         first = next(iter(shop))
-        action = f'<a class="btn btn--sm btn--crimson" href="{p}shop/?add-to-cart={shop[first]}" data-card-buy="{pr["name"]}" aria-label="Buy {pr["name"]} in {first.lower()} now">{I["bag"]} Buy now</a>'
+        action = f'<a class="btn btn--sm btn--crimson" href="{p}buy.php?item={shop[first]}" data-card-buy="{pr["name"]}" aria-label="Buy {pr["name"]} in {first.lower()} now">{I["bag"]} Buy now</a>'
     else:
         action = f'<a class="btn btn--sm btn--wa" href="#" data-wa="{pr["full"]}">{I["wa"]} Ask on WhatsApp</a>'
     return f'''
@@ -342,7 +342,7 @@ def home():
             sw = "".join(f'<button class="dock__swatch" type="button" aria-pressed="{"true" if i == 0 else "false"}" aria-label="{h["name"]} in {c.lower()}" title="{c}" data-color="{c}" data-id="{shop[c]}" data-img="assets/img/products/{im}.webp" data-fit="{fits[im]}"><span class="swatch swatch--{c.lower()}"></span></button>' for i, (c, im) in enumerate(PDP[h["slug"]]["colors"])) if len(shop) > 1 else ""
             info = f'<strong class="dock__price" data-price>{pr["price"]} {was_html(pr)}</strong><small>{save_html(pr, " &middot; ")}Hurry up and pre-order</small>'
             first = next(iter(shop))
-            act = f'<a class="btn btn--crimson dock__buy" href="shop/?add-to-cart={shop[first]}" aria-label="Buy {h["name"]} in {first.lower()} now">{I["bag"]} Buy now</a>'
+            act = f'<a class="btn btn--crimson dock__buy" href="buy.php?item={shop[first]}" aria-label="Buy {h["name"]} in {first.lower()} now">{I["bag"]} Buy now</a>'
         else:
             sw = ""
             info = f'<strong class="dock__price" data-price>{pr["price"]} {was_html(pr)}</strong><small>{save_html(pr, " &middot; ")}Order through our team</small>'
@@ -872,7 +872,7 @@ def product_page(slug):
     related = "".join(card(x, PRODUCTS.index(x) + 1, p) for x in others)
     price_val = d["configs"][0][1] if d["configs"] else pr["price"]
     shop = SHOP.get(slug)
-    buy_attrs = f'''href="../shop/?add-to-cart={next(iter(shop.values()))}" data-buy='{json.dumps(shop)}\'''' if shop else ""
+    buy_attrs = f'''href="../buy.php?item={next(iter(shop.values()))}" data-buy='{json.dumps(shop)}\'''' if shop else ""
     buy_main = f'''
             <a class="btn btn--buy" {buy_attrs}>Buy now {I['arrow']}</a>''' if shop else ""
     buy_bar = f'<a class="btn btn--block" {buy_attrs}>Buy now</a>' if shop else ""

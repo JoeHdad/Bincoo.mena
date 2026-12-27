@@ -148,7 +148,7 @@ const CONFIG = {
         swatches.forEach((s) => s.addEventListener("click", () => {
           hold();
           swatches.forEach((x) => x.setAttribute("aria-pressed", String(x === s)));
-          buy.href = buy.href.replace(/add-to-cart=\d+/, `add-to-cart=${s.dataset.id}`);
+          buy.href = buy.href.replace(/item=[a-z-]+/, `item=${s.dataset.id}`);
           buy.setAttribute("aria-label", `Buy ${dots[i].dataset.name} in ${s.dataset.color.toLowerCase()} now`);
           const img = slides[i];
           const picked = () => s.getAttribute("aria-pressed") === "true";
@@ -332,7 +332,7 @@ const CONFIG = {
     swatches.forEach((s, i) => s.addEventListener("click", () => {
       swatches.forEach((x) => x.setAttribute("aria-pressed", String(x === s)));
       cardEl.classList.toggle("is-alt", i > 0);
-      buy.href = buy.href.replace(/add-to-cart=\d+/, `add-to-cart=${s.dataset.id}`);
+      buy.href = buy.href.replace(/item=[a-z-]+/, `item=${s.dataset.id}`);
       buy.setAttribute("aria-label", `Buy ${buy.dataset.cardBuy} in ${s.dataset.color.toLowerCase()} now`);
     }));
   });
@@ -471,7 +471,7 @@ const CONFIG = {
         let ids = {};
         try { ids = JSON.parse(a.dataset.buy); } catch (e) {}
         const id = ids[state.color];
-        if (id) a.href = a.href.replace(/add-to-cart=\d+/, `add-to-cart=${id}`);
+        if (id) a.href = a.href.replace(/item=[a-z-]+/, `item=${id}`);
       });
     }
     updateQuote();

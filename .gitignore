@@ -2,3 +2,6 @@
 .DS_Store
 Thumbs.db
 __pycache__/
+# Holds the KUVANI hand-off secret. It lives only on the server.
+kuvani-handoff.php
+bincoo-config.php

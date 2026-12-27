@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /buy.php
 
 Sitemap: https://bincoo-mena.com/sitemap.xml
