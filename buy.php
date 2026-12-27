@@ -5,6 +5,13 @@
  */
 const ITEMS = array( 'lucid-black', 'lucid-white', 'orchestra-black', 'orchestra-white', 'orbit-black', 'orbit-white', 'harmony' );
 
+// TEMPORARY: card payment is not working, so Buy now opens WhatsApp with the order already written.
+// When payment works again, change true to false: Buy now goes back to KUVANI's checkout.
+const ORDER_ON_WHATSAPP = true;
+const WHATSAPP = '97470510002';
+const PRICES   = array( 'lucid' => 1944, 'orchestra' => 770, 'orbit' => 588, 'harmony' => 9600 ); // same as tools/build.py
+const CODE_END = '2027-01-10T23:59:59+03:00';
+
 header( 'Cache-Control: no-store' );
 header( 'X-Robots-Tag: noindex, nofollow' );
 header( 'Referrer-Policy: no-referrer' );
@@ -13,6 +20,17 @@ $item = $_GET['item'] ?? '';
 if ( ! in_array( $item, ITEMS, true ) ) {
 	http_response_code( 404 );
 	exit( 'This product was not found. Please go back and choose a machine.' );
+}
+
+if ( ORDER_ON_WHATSAPP ) {
+	$parts = explode( '-', $item );
+	$price = PRICES[ $parts[0] ];
+	$text  = "Hello Bincoo MENA team,\n\nI'd like to order:\n" . ucfirst( $parts[0] ) . ( isset( $parts[1] ) ? ' in ' . $parts[1] : '' ) . ', quantity: 1'
+		. "\nPrice: $" . number_format( $price )
+		. ( time() <= strtotime( CODE_END ) ? "\nWith code 2027: $" . number_format( $price * 0.8, 2 ) : '' )
+		. "\n\nName: \nCity and country: \n\nHow can I pay?";
+	header( 'Location: https://wa.me/' . WHATSAPP . '?text=' . rawurlencode( $text ), true, 303 );
+	exit;
 }
 
 // Kept outside the public folder. One entry per site folder, so staging and live never share a secret.
