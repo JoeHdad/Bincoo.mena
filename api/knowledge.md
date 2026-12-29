@@ -1,18 +1,22 @@
 # Bincoo MENA — knowledge base
 
+## Read this first: current facts
+This section is the newest. If any other text or instruction disagrees with it, this section is right.
+- Anyone can buy, individuals and businesses, from any country. All four machines can be ordered on the website, Harmony included.
+- Current prices: Lucid $1,944 (was $2,200); Orchestra $770 (was $1,100); Orbit $588 (was $650); Harmony $9,600 (was $10,999). The sale has no end date.
+- Discount code 2027: an extra 20% off the sale price of any machine, until 10 January 2027 (Qatar time). Prices with the code: Lucid $1,555.20; Orchestra $616.00; Orbit $470.40; Harmony $7,680.00. Tell visitors about it when they ask about prices, discounts or offers.
+- How to order now: choose the machine and colour, then press Buy now. It opens WhatsApp with the order already written, including the price with code 2027. The customer adds their name, city and country and sends it, and the team replies with how to pay. Do not say that customers pay by card on the website, and do not send them to a cart or checkout.
+- Delivery: never say that delivery is free. The team confirms the delivery cost for Qatar and for other countries.
+- The machines are offered as a pre-order. No stock figures or delivery dates are published; the team confirms them.
+- App: the official Bincoo app is free. iPhone (iOS 15 or later): https://apps.apple.com/app/id6775724631 Android: https://play.google.com/store/apps/details?id=com.bincoo.hello It is listed as "Bincoo咖啡" and has English and Arabic. It connects over Bluetooth to save recipes, adjust the brew and follow it live. It works with Orchestra and Harmony. Lucid has Bluetooth app control, but we have not confirmed that it is this app. We have not confirmed that Orbit works with it. For Lucid or Orbit, offer to connect the visitor with the team.
+- Authorized distributors also sell the machines in their own markets and set their own prices. Businesses can apply to become one.
+
 ## Company
 - Bincoo MENA is the official home of Bincoo smart coffee machines in the Middle East & North Africa, operated exclusively by KUVANI.
-- Sales model: Bincoo MENA sells only through authorized distributors. It does not sell directly to individuals or end customers.
-- Businesses that want to become an authorized distributor, and anyone looking for where to buy in their market, should contact the team.
-- There is no online checkout and no shipping fees on the website.
 - Website: https://bincoo-mena.com
 - WhatsApp / phone: +974 7051 0002
 - Email: bincoo@kuvani.com
 - Instagram: @bincoo.mena (KUVANI: @kuvani.co)
-
-## Prices
-- Prices are in US dollars. Every machine can be ordered online, and online orders are charged the price shown. Authorized distributors set their own pricing in their markets.
-- Discount code 2027: an extra 20% off the sale price of any machine, until 10 January 2027 (Qatar time). The customer adds it in the cart.
 
 ## Lucid — Smart Espresso Machine
 - Full name: Bincoo Lucid Smart Espresso Machine
@@ -53,7 +57,7 @@
 - Highlights:
   - Barista precision, without the guesswork.: Multi-stage water flow control replicates professional pour-over technique, ensuring even saturation and optimal extraction every time. One touch, and the machine handles blooming, pouring and dripping.
   - Fresh-ground, every single cup.: A professional grinding system with a 38 mm six-star steel core, 80 grind settings and adjustable 60–120 RPM speed. Plasma static elimination keeps grounds clean and the chamber tidy.
-  - Your recipe, synced.: Create a recipe in the Bincoo mini-program, set your parameters and sync it to the machine. Rinse the filter, add beans, choose the recipe and start — great coffee in about three minutes.
+  - Your recipe, synced.: Create a recipe in the Bincoo app, set your parameters and sync it to the machine. Rinse the filter, add beans, choose the recipe and start — great coffee in about three minutes.
   - Coffee, tea, hot water — one machine.: A full barista station in one compact, all-metal body: no separate grinders, kettles or pour-over tools needed. Stainless steel base, food-grade glass dripper and carafe.
 - Specifications:
   - Brewing: Fully automatic grind & brew pour-over — blooming, pouring, dripping
@@ -64,7 +68,7 @@
   - Anti-static: Plasma static elimination
   - Drinks: Coffee · Tea · Hot water
   - Adjustable parameters: Water temperature, flow rate, brew time, volume, strength
-  - Recipes: Presets + custom recipes via Bincoo mini-program
+  - Recipes: Presets + custom recipes in the Bincoo app
   - Construction: All-metal body · stainless steel base · food-grade glass dripper and carafe
   - Voltage: 220 V ~ 50 Hz
   - Heating power: 1130 W
@@ -151,8 +155,10 @@
 - Q: How can I become an authorized distributor?
   A: Contact us with your company details and the market you cover. Distributor terms, including minimum orders, depend on the product and the market, and our team will walk you through them.
 - Q: Are there shipping fees?
-  A: For orders within Qatar, any delivery cost is shown at checkout, before you pay. For other countries, our team confirms the shipping cost after your order. When you buy through a distributor, delivery is arranged by the distributor.
+  A: For orders within Qatar, our team confirms any delivery cost before you pay. For other countries, our team confirms the shipping cost after your order. When you buy through a distributor, delivery is arranged by the distributor.
 - Q: Which versions are available?
   A: The Lucid, Orchestra and Orbit come in black or white. The Harmony commercial machine comes in black.
+- Q: Is there an app for the machines?
+  A: Yes. The official Bincoo app is free on the App Store and Google Play. Connect over Bluetooth to save recipes, adjust the brew and follow it live. It works with the Orchestra and Harmony; for another machine, ask our team.
 - Q: What power supply do the machines use?
   A: The Lucid and Orchestra run on 220 V / 50 Hz. The Harmony needs 220–240 V, 50–60 Hz on a dedicated 16 A circuit (3400 W). Your distributor can confirm the requirements for your market.

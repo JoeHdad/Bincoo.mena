@@ -1,14 +1,17 @@
 ---
 # cPanel » Git Version Control » "Deploy HEAD Commit" copies the live files into public_html.
 # cPanel account: bincoomena
-# api/ and .htaccess are NOT copied for now: the server has newer versions (shop + chatbot changes made
-# directly in cPanel). Bring those files into this repo first, then add them back below.
+# The PHP files in api/ and .htaccess are NOT copied for now: the server has newer versions (shop + chatbot
+# changes made directly in cPanel). Bring those files into this repo first, then add them back below.
 deployment:
   tasks:
     - export DEPLOYPATH=/home/bincoomena/public_html/
     - /bin/cp -R index.html 404.html robots.txt sitemap.xml site.webmanifest $DEPLOYPATH
     - /bin/cp -R favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png $DEPLOYPATH
     - /bin/cp -R assets products $DEPLOYPATH
+    # What the chatbot knows. The file that was on the server before is kept once, outside public_html.
+    - test -e /home/bincoomena/knowledge-before-2026-12-30.md || /bin/cp /home/bincoomena/public_html/api/knowledge.md /home/bincoomena/knowledge-before-2026-12-30.md
+    - /bin/cp api/knowledge.md /home/bincoomena/public_html/api/knowledge.md
     # Buy now: signs a short-lived link to the checkout on kuvani.com. Its secret is in /home/bincoomena/kuvani-handoff.php, never in this repo.
     - /usr/local/bin/php -l buy.php && /bin/cp buy.php $DEPLOYPATH
     # Shop design (WordPress must-use plugin). Copied only if PHP accepts the file, so a typo can never break the shop.

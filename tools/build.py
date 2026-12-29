@@ -107,12 +107,64 @@ HERO = [
       chips=[(I["screen"], "3 heads &middot; 3 touch screens"), ("90", "cups per hour"), (I["gauge"], "PID 80&ndash;96 &deg;C")]),
 ]
 
+# The official app (both store pages come from Bincoo; the app's store listing links back to bincoo.com).
+# WITH_APP: machines that Bincoo shows in the app or names in its release notes. Add a slug only once Bincoo confirms it.
+APP_IOS = "https://apps.apple.com/app/id6775724631"
+APP_ANDROID = "https://play.google.com/store/apps/details?id=com.bincoo.hello"
+WITH_APP = ("orchestra", "harmony")
+
+def app_section(p=""):
+    row = lambda a, b, w: f'<div class="phone__row"><i>&minus;</i><span style="--w:{w}%"><small>{a}</small><b>{b}</b></span><i>+</i></div>'
+    pour = lambda n, ml, w, t: f'<div class="phone__pour"><small>{t}</small><span style="--w:{w}%">{n}<b>{ml}</b></span></div>'
+    works = " and ".join(f'<a href="{p}products/{x}.html">{BY_SLUG[x]["name"]}</a>' for x in WITH_APP)
+    return f'''
+    <section class="section" id="app">
+      <div class="container app">
+        <div class="app__body">
+          <h2 data-split>Your recipes, <em>in your pocket.</em></h2>
+          <p class="lead" data-reveal>Bincoo Coffee is the official app for Bincoo smart coffee machines. Connect over Bluetooth to build your recipes, adjust the brew and follow every pour from your phone.</p>
+          <ul class="ticks" data-stagger=".08">
+            <li data-reveal>{I["tick"]}<span>Save your favourite recipes and brew them again any time</span></li>
+            <li data-reveal>{I["tick"]}<span>Set the coffee dose, brew ratio and grind to your taste</span></li>
+            <li data-reveal>{I["tick"]}<span>See water, flow rate and temperature live as the machine brews</span></li>
+            <li data-reveal>{I["tick"]}<span>Use it in English or Arabic</span></li>
+          </ul>
+          <div class="app__ctas" data-reveal>
+            <a class="btn" href="{APP_IOS}" target="_blank" rel="noopener">App Store {I["arrow_ur"]}</a>
+            <a class="btn btn--ghost" href="{APP_ANDROID}" target="_blank" rel="noopener">Google Play {I["arrow_ur"]}</a>
+          </div>
+          <p class="app__note" data-reveal>Free for iPhone (iOS 15 or later) and Android, listed as &ldquo;Bincoo<span lang="zh">咖啡</span>&rdquo;. Works with {works}. For another machine, <a href="https://wa.me/{WA}?text=Hello%20Bincoo%20MENA%20team%2C%20does%20the%20Bincoo%20app%20work%20with%20my%20machine%3F%0A%0AMachine%3A%20" target="_blank" rel="noopener">ask us on WhatsApp</a>.</p>
+        </div>
+        <figure class="app__stage" data-reveal="scale">
+          <div class="app__phones" role="img" aria-label="The Bincoo app on two phones: editing a recipe, and following a brew on the Orchestra">
+            <div class="phone phone--back" aria-hidden="true">
+              <div class="phone__bar">Edit recipe</div>
+              <div class="phone__name"><small>Recipe name</small>Iced pour-over, 3 pours</div>
+              {row("Coffee", "15<small>g</small>", 72)}{row("Ratio", "1:15", 72)}{row("Grind size", "70", 88)}{row("Grinder speed", "120<small>RPM</small>", 100)}
+            </div>
+            <div class="phone phone--front" aria-hidden="true">
+              <div class="phone__bar">Colombia natural</div>
+              {img("app-orchestra", p, "", "phone__machine")}
+              <div class="phone__sheet">
+                <div class="phone__title"><strong>Second pour</strong><small>2/3 &nbsp;00:20</small></div>
+                <div class="phone__stats"><div><small>Pour</small>Centre</div><div><small>Flow</small>3.0 ml/s</div><div><small>Water</small>92 &deg;C</div></div>
+                {pour("Pour 1", "30/35 ml", 100, "93 &deg;C")}{pour("Pour 2", "60/85 ml", 71, "93 &deg;C")}{pour("Pour 3", "0/105 ml", 0, "93 &deg;C")}
+              </div>
+            </div>
+          </div>
+          <figcaption>App screens redrawn in English. The app may look slightly different.</figcaption>
+        </figure>
+      </div>
+    </section>
+'''
+
 FAQS = [("Can individuals buy from Bincoo MENA?", "Yes. Every machine can be ordered online from its product page and shipped to any country. For orders outside Qatar, our team confirms the shipping cost after your order. You can also buy through the authorized distributor in your market &mdash; contact us and we&rsquo;ll connect you."),
         ("How do I get pricing?", "Prices on this site are in USD, and online orders are charged the price shown. Authorized distributors set their own pricing in their markets &mdash; contact us and we&rsquo;ll connect you."),
         ("Which countries do you cover?", "Bincoo MENA covers the Middle East &amp; North Africa. Tell us your country and we&rsquo;ll point you to the authorized distributor there, or talk about distribution if there isn&rsquo;t one yet."),
         ("How can I become an authorized distributor?", "Contact us with your company details and the market you cover. Distributor terms, including minimum orders, depend on the product and the market, and our team will walk you through them."),
         ("Are there shipping fees?", "For orders within Qatar, any delivery cost is shown at checkout, before you pay. For other countries, our team confirms the shipping cost after your order. When you buy through a distributor, delivery is arranged by the distributor."),
         ("Which versions are available?", "The Lucid, Orchestra and Orbit come in black or white. The Harmony commercial machine comes in black."),
+        ("Is there an app for the machines?", f"Yes. The official Bincoo app is free on the <a href=\"{APP_IOS}\" target=\"_blank\" rel=\"noopener\">App Store</a> and <a href=\"{APP_ANDROID}\" target=\"_blank\" rel=\"noopener\">Google Play</a>. Connect over Bluetooth to save recipes, adjust the brew and follow it live. It works with the Orchestra and Harmony; for another machine, ask our team."),
         ("What power supply do the machines use?", "The Lucid and Orchestra run on 220&nbsp;V / 50&nbsp;Hz. The Harmony needs 220&ndash;240&nbsp;V, 50&ndash;60&nbsp;Hz on a dedicated 16&nbsp;A circuit (3400&nbsp;W). Your distributor can confirm the requirements for your market.")]
 
 COUNTRY_GROUPS = [
@@ -304,6 +356,7 @@ def footer(p="", home=True):
           <li><a href="{base}#about">About us</a></li>
           <li><a href="{base}#business">Become a distributor</a></li>
           <li><a href="{base}#process">How it works</a></li>
+          <li><a href="{base}#app">The Bincoo app</a></li>
           <li><a href="{base}#faq">FAQ</a></li>
         </ul></div>
         <div><h4>Contact</h4><ul>
@@ -392,7 +445,7 @@ def home():
                 "lucid", PRODUCTS[0]["full"]) +
         chapter(True, "po-life-touch", "Bincoo Orchestra machine being operated on a kitchen counter", "po-white", "Orchestra in white",
                 "The pour-over ritual, <em>perfected by machine.</em>",
-                "It grinds fresh with a 38&nbsp;mm six-star steel burr, then blooms, pours and drips in precise stages. Build recipes in the Bincoo mini-program and sync them straight to the 4.3-inch screen.",
+                "It grinds fresh with a 38&nbsp;mm six-star steel burr, then blooms, pours and drips in precise stages. Build recipes in the Bincoo app and sync them straight to the 4.3-inch screen.",
                 [("80", "Grind adjustment steps"), ("4.3<small>&Prime;</small>", "HD IPS touch screen"), ("~3<small>min</small>", "Bean to cup")],
                 ["Adjustable 60&ndash;120 RPM grinding with plasma static elimination", "Coffee, tea and hot water from one machine", "All-metal body, food-grade glass dripper and carafe"],
                 "orchestra", PRODUCTS[1]["full"]) +
@@ -512,6 +565,7 @@ def home():
       </div>
     </section>
 
+    <!-- App -->{app_section(p)}
     <!-- Spec band -->
     <section class="section--tight">
       <div class="container">
@@ -706,8 +760,8 @@ PDP = {
        ["Adjust water temperature, flow rate and brew time", "Preset recipes for different bean profiles"]),
       ("po-life-beans", "Fresh-ground, <em>every single cup.</em>", "A professional grinding system with a 38&nbsp;mm six-star steel core, 80 grind settings and adjustable 60&ndash;120 RPM speed. Plasma static elimination keeps grounds clean and the chamber tidy.",
        ["80-step grind adjustability", "Plasma static elimination technology"]),
-      ("po-life-counter", "Your recipe, <em>synced.</em>", "Create a recipe in the Bincoo mini-program, set your parameters and sync it to the machine. Rinse the filter, add beans, choose the recipe and start &mdash; great coffee in about three minutes.",
-       ["Recipe management in the Bincoo mini-program", "50 fps responsive, lag-free touch screen"]),
+      ("po-life-counter", "Your recipe, <em>synced.</em>", "Create a recipe in the Bincoo app, set your parameters and sync it to the machine. Rinse the filter, add beans, choose the recipe and start &mdash; great coffee in about three minutes.",
+       ["Recipe management in the Bincoo app", "50 fps responsive, lag-free touch screen"]),
       ("po-life-kitchen", "Coffee, tea, hot water &mdash; <em>one machine.</em>", "A full barista station in one compact, all-metal body: no separate grinders, kettles or pour-over tools needed. Stainless steel base, food-grade glass dripper and carafe.",
        ["All-metal, anti-deformation construction", "Compact 22 &times; 16 cm footprint"]),
     ],
@@ -719,7 +773,7 @@ PDP = {
            ("Anti-static", "Plasma static elimination"),
            ("Drinks", "Coffee &middot; Tea &middot; Hot water"),
            ("Adjustable parameters", "Water temperature, flow rate, brew time, volume, strength"),
-           ("Recipes", "Presets + custom recipes via Bincoo mini-program"),
+           ("Recipes", "Presets + custom recipes in the Bincoo app"),
            ("Construction", "All-metal body &middot; stainless steel base &middot; food-grade glass dripper and carafe"),
            ("Voltage", "220 V ~ 50 Hz"),
            ("Heating power", "1130 W"),
@@ -917,7 +971,8 @@ def product_page(slug):
             <div>{I['tag']}<strong>Authorized distributors</strong>Buy through the official distributor in your market.</div>
             <div>{I['briefcase']}<strong>Direct line</strong>Questions? Our team answers on WhatsApp.</div>
           </div>
-          <div class="keyfacts" data-reveal>{keyfacts}</div>
+          <div class="keyfacts" data-reveal>{keyfacts}</div>{f'''
+          <p class="app__note" data-reveal>Works with the <a href="../#app">Bincoo app</a>, free on the <a href="{APP_IOS}" target="_blank" rel="noopener">App Store</a> and <a href="{APP_ANDROID}" target="_blank" rel="noopener">Google Play</a>.</p>''' if slug in WITH_APP else ""}
         </div>
         <div class="pdp-bar{' pdp-bar--buy' if shop else ''}">{buy_bar}<a class="btn btn--wa btn--block" href="https://wa.me/{WA}" data-quote-wa>{I['wa']} {'WhatsApp' if shop else 'Ask on WhatsApp'}</a></div>
       </section>
@@ -984,22 +1039,36 @@ def knowledge():
     """Plain-text knowledge base for the site chatbot, built from the same data as the pages."""
     import html as _html, re as _re
     t = lambda s: _re.sub(r"\s+", " ", _html.unescape(_re.sub(r"<[^>]+>", "", s))).strip()
+    # How Buy now works right now, and the prices it writes in the order, both come from buy.php.
+    buy = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "buy.php"), encoding="utf-8").read()
+    on_wa = _re.search(r"ORDER_ON_WHATSAPP = (true|false);", buy).group(1) == "true"
+    num = lambda v: float(v.replace("$", "").replace(",", ""))
+    for pr in PRODUCTS:
+        assert int(_re.search(rf"'{pr['slug']}' => (\d+)", buy).group(1)) == num(pr["price"]), f"buy.php has another price for {pr['name']}"
+    app_names = " and ".join(BY_SLUG[x]["name"] for x in WITH_APP)
     out = ["# Bincoo MENA — knowledge base",
+           "",
+           "## Read this first: current facts",
+           "This section is the newest. If any other text or instruction disagrees with it, this section is right.",
+           "- Anyone can buy, individuals and businesses, from any country. All four machines can be ordered on the website, Harmony included.",
+           "- Current prices: " + "; ".join(f"{pr['name']} {pr['price']} (was {pr['was']})" for pr in PRODUCTS) + ". The sale has no end date.",
+           *([f"- Discount code {COUPON['code']}: an extra {COUPON['off']} off the sale price of any machine, until 10 January 2027 (Qatar time). Prices with the code: "
+              + "; ".join(f"{pr['name']} ${num(pr['price']) * .8:,.2f}" for pr in PRODUCTS) + ". Tell visitors about it when they ask about prices, discounts or offers."] if COUPON else ["- There is no discount code at the moment."]),
+           *(["- How to order now: choose the machine and colour, then press Buy now. It opens WhatsApp with the order already written" + (f", including the price with code {COUPON['code']}" if COUPON else "") + ". The customer adds their name, city and country and sends it, and the team replies with how to pay. Do not say that customers pay by card on the website, and do not send them to a cart or checkout."]
+             if on_wa else ["- How to order: choose the machine and colour, press Buy now, and pay on KUVANI's secure checkout at kuvani.com. The discount code is added there."]),
+           "- Delivery: never say that delivery is free. The team confirms the delivery cost for Qatar and for other countries.",
+           "- The machines are offered as a pre-order. No stock figures or delivery dates are published; the team confirms them.",
+           f"- App: the official Bincoo app is free. iPhone (iOS 15 or later): {APP_IOS} Android: {APP_ANDROID} It is listed as \"Bincoo咖啡\" and has English and Arabic. It connects over Bluetooth to save recipes, adjust the brew and follow it live. It works with {app_names}. Lucid has Bluetooth app control, but we have not confirmed that it is this app. We have not confirmed that Orbit works with it. For Lucid or Orbit, offer to connect the visitor with the team.",
+           "- Authorized distributors also sell the machines in their own markets and set their own prices. Businesses can apply to become one.",
            "",
            "## Company",
            "- Bincoo MENA is the official home of Bincoo smart coffee machines in the Middle East & North Africa, operated exclusively by KUVANI.",
-           "- Sales model: Bincoo MENA sells only through authorized distributors. It does not sell directly to individuals or end customers.",
-           "- Businesses that want to become an authorized distributor, and anyone looking for where to buy in their market, should contact the team.",
-           "- There is no online checkout and no shipping fees on the website.",
            f"- Website: {DOMAIN}",
            f"- WhatsApp / phone: {PHONE}",
            f"- Email: {EMAIL}",
            "- Instagram: @bincoo.mena (KUVANI: @kuvani.co)",
            "",
-           "## Prices",
-           "- Prices are in US dollars. Every machine can be ordered online, and online orders are charged the price shown. Authorized distributors set their own pricing in their markets.",
-           *([f"- Discount code {COUPON['code']}: an extra {COUPON['off']} off the sale price of any machine, until 10 January 2027 (Qatar time). The customer adds it in the cart."] if COUPON else []),
-           ""]
+           ]
     for pr in PRODUCTS:
         d = PDP[pr["slug"]]
         out += [f"## {pr['name']} — {t(pr['cat'])}",
@@ -1020,7 +1089,10 @@ def knowledge():
         out.append("")
     out.append("## Frequently asked questions")
     for q, a in FAQS:
-        out += [f"- Q: {t(q)}", f"  A: {t(a)}"]
+        a = t(a)
+        if on_wa:
+            a = a.replace("any delivery cost is shown at checkout, before you pay", "our team confirms any delivery cost before you pay")
+        out += [f"- Q: {t(q)}", f"  A: {a}"]
     return "\n".join(out) + "\n"
 
 def write(rel, s):
