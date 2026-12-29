@@ -275,6 +275,8 @@ html:not(.js) .preloader { display: none; }
 .menu-open .mobile-menu nav a:nth-child(4) { transition-delay: .15s; }
 .menu-open .mobile-menu nav a:nth-child(5) { transition-delay: .2s; }
 .menu-open .mobile-menu nav a:nth-child(6) { transition-delay: .25s; }
+.menu-open .mobile-menu nav a:nth-child(7) { transition-delay: .3s; }
+@media (max-height: 640px) { .mobile-menu nav a { font-size: 1.85rem; } }
 .mobile-menu__foot { display: grid; gap: 10px; color: var(--muted); font-size: .95rem; }
 .menu-open { overflow: hidden; }
 
@@ -475,6 +477,22 @@ html:not(.js) .preloader { display: none; }
 .chapter__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 
 /* ---------- The Bincoo app ---------- */
+/* Download card: always dark, in both themes */
+.appcard { display: grid; justify-items: center; gap: 20px; margin-top: clamp(16px, 2vw, 28px); padding: clamp(36px, 5vw, 64px) clamp(20px, 4vw, 56px); border-radius: var(--radius-lg); background: #181713; color: #F6F3EC; text-align: center; box-shadow: inset 0 0 0 1px rgba(246, 243, 236, .12); }
+.appcard__icon { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 20px; background: #fff; }
+.appcard__icon .logo-bincoo { --logo-script: #004097; --logo-swoosh: #E5173F; width: 58px; }
+.appcard h2 { color: inherit; }
+.appcard p { margin: 0; }
+.appcard__text { max-width: 42ch; font-size: 1.08rem; color: #C9C4B8; text-wrap: balance; }
+.appcard__stores { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 620px; margin-top: 8px; }
+.appcard__stores a { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 62px; padding: 0 20px; border-radius: 999px; background: #fff; color: #181713; white-space: nowrap; transition: background-color .3s; }
+.appcard__stores a:hover { background: #E9E4D8; }
+.appcard__stores svg { width: 24px; height: 24px; flex: none; }
+.appcard__stores strong { font-size: 1.08rem; font-weight: 700; }
+.appcard__stores span { padding-inline-start: 12px; border-inline-start: 1px solid #CFCABD; color: #57534A; font-weight: 500; }
+.appcard__note { font-size: .88rem; color: #A8A396; }
+.appcard__note a { white-space: nowrap; color: #F6F3EC; text-decoration: underline; text-underline-offset: 3px; }
+
 .app { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 110px); align-items: center; }
 .app__body { display: grid; gap: 24px; }
 .app__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -878,6 +896,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   .chapter__stats { grid-template-columns: 1fr; }
   .stat + .stat { padding-inline-start: 0; border-inline-start: 0; border-top: 1px solid var(--line); padding-top: 18px; }
   .stat { padding: 18px 0 0; }
+  .appcard__stores { grid-template-columns: 1fr; }
   .app__phones { height: 540px; }
   .phone--back { display: none; }
   .phone--front { inset-inline: 0; margin-inline: auto; top: 40px; }

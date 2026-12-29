@@ -113,12 +113,28 @@ APP_IOS = "https://apps.apple.com/app/id6775724631"
 APP_ANDROID = "https://play.google.com/store/apps/details?id=com.bincoo.hello"
 WITH_APP = ("orchestra", "harmony")
 
+APPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>'
+ANDROID = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1.5 18.5a10.5 10.5 0 0 1 21 0zM7 13.4a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm10 0a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/><path d="M4.6 5.6l2.6 4.4M19.4 5.6l-2.6 4.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>'
+
+def app_card(p=""):
+    """The quick way to the app: right under the machines, and where the App link in the header lands."""
+    return f'''
+        <div class="appcard" id="app">
+          <span class="appcard__icon">{bincoo(p=p)}</span>
+          <h2>Download the <em>Bincoo app.</em></h2>
+          <p class="appcard__text">Pair your machine via Bluetooth to save recipes and adjust your brew settings.</p>
+          <div class="appcard__stores">
+            <a href="{APP_IOS}" target="_blank" rel="noopener">{APPLE}<strong>iPhone</strong><span>App Store</span></a>
+            <a href="{APP_ANDROID}" target="_blank" rel="noopener">{ANDROID}<strong>Android</strong><span>Google Play</span></a>
+          </div>
+          <p class="appcard__note">Free app. <a href="#app-features">See what it does</a></p>
+        </div>'''
+
 def app_section(p=""):
     row = lambda a, b, w: f'<div class="phone__row"><i>&minus;</i><span style="--w:{w}%"><small>{a}</small><b>{b}</b></span><i>+</i></div>'
     pour = lambda n, ml, w, t: f'<div class="phone__pour"><small>{t}</small><span style="--w:{w}%">{n}<b>{ml}</b></span></div>'
-    works = " and ".join(f'<a href="{p}products/{x}.html">{BY_SLUG[x]["name"]}</a>' for x in WITH_APP)
     return f'''
-    <section class="section" id="app">
+    <section class="section" id="app-features">
       <div class="container app">
         <div class="app__body">
           <h2 data-split>Your recipes, <em>in your pocket.</em></h2>
@@ -133,7 +149,7 @@ def app_section(p=""):
             <a class="btn" href="{APP_IOS}" target="_blank" rel="noopener">App Store {I["arrow_ur"]}</a>
             <a class="btn btn--ghost" href="{APP_ANDROID}" target="_blank" rel="noopener">Google Play {I["arrow_ur"]}</a>
           </div>
-          <p class="app__note" data-reveal>Free for iPhone (iOS 15 or later) and Android, listed as &ldquo;Bincoo<span lang="zh">咖啡</span>&rdquo;. Works with {works}. For another machine, <a href="https://wa.me/{WA}?text=Hello%20Bincoo%20MENA%20team%2C%20does%20the%20Bincoo%20app%20work%20with%20my%20machine%3F%0A%0AMachine%3A%20" target="_blank" rel="noopener">ask us on WhatsApp</a>.</p>
+          <p class="app__note" data-reveal>Free for iPhone (iOS 15 or later) and Android, listed as &ldquo;Bincoo<span lang="zh">咖啡</span>&rdquo;. Questions about your machine? <a href="https://wa.me/{WA}?text=Hello%20Bincoo%20MENA%20team%2C%20does%20the%20Bincoo%20app%20work%20with%20my%20machine%3F%0A%0AMachine%3A%20" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p>
         </div>
         <figure class="app__stage" data-reveal="scale">
           <div class="app__phones" role="img" aria-label="The Bincoo app on two phones: editing a recipe, and following a brew on the Orchestra">
@@ -164,7 +180,7 @@ FAQS = [("Can individuals buy from Bincoo MENA?", "Yes. Every machine can be ord
         ("How can I become an authorized distributor?", "Contact us with your company details and the market you cover. Distributor terms, including minimum orders, depend on the product and the market, and our team will walk you through them."),
         ("Are there shipping fees?", "For orders within Qatar, any delivery cost is shown at checkout, before you pay. For other countries, our team confirms the shipping cost after your order. When you buy through a distributor, delivery is arranged by the distributor."),
         ("Which versions are available?", "The Lucid, Orchestra and Orbit come in black or white. The Harmony commercial machine comes in black."),
-        ("Is there an app for the machines?", f"Yes. The official Bincoo app is free on the <a href=\"{APP_IOS}\" target=\"_blank\" rel=\"noopener\">App Store</a> and <a href=\"{APP_ANDROID}\" target=\"_blank\" rel=\"noopener\">Google Play</a>. Connect over Bluetooth to save recipes, adjust the brew and follow it live. It works with the Orchestra and Harmony; for another machine, ask our team."),
+        ("Is there an app for the machines?", f"Yes. The official Bincoo app is free on the <a href=\"{APP_IOS}\" target=\"_blank\" rel=\"noopener\">App Store</a> and <a href=\"{APP_ANDROID}\" target=\"_blank\" rel=\"noopener\">Google Play</a>. Connect over Bluetooth to save recipes, adjust the brew and follow it live. If you have a question about your machine, ask our team."),
         ("What power supply do the machines use?", "The Lucid and Orchestra run on 220&nbsp;V / 50&nbsp;Hz. The Harmony needs 220&ndash;240&nbsp;V, 50&ndash;60&nbsp;Hz on a dedicated 16&nbsp;A circuit (3400&nbsp;W). Your distributor can confirm the requirements for your market.")]
 
 COUNTRY_GROUPS = [
@@ -270,7 +286,7 @@ def head(title, desc, path, p="", og="assets/img/og.jpg", jsonld=None):
   <link rel="stylesheet" href="{p}assets/css/style.css?v={V}">{ld}
 </head>'''
 
-NAV = [("Collection", "#collection"), ("Distributors", "#business"), ("About", "#about"), ("FAQ", "#faq"), ("Contact", "#inquiry")]
+NAV = [("Collection", "#collection"), ("Get the app", "#app"), ("Distributors", "#business"), ("About", "#about"), ("FAQ", "#faq"), ("Contact", "#inquiry")]
 
 TOPBAR = '<span>Official Bincoo MENA <span class="topbar__long">&middot; Hurry up and pre-order</span></span>'
 
@@ -551,7 +567,7 @@ def home():
           <p class="lead" data-reveal>Our launch line-up brings Bincoo&rsquo;s most advanced brewers to the region &mdash; from dual-boiler espresso to fully automatic pour-over and the triple-head Harmony for commercial service. Order any of them online.{coupon(f" Add code <strong>{COUPON['code']}</strong> in the cart for an extra {COUPON['off']} off, until {COUPON_END_TEXT}.") if COUPON else ""}</p>
         </div>
         <div class="products-grid" data-stagger=".12">{cards}
-        </div>
+        </div>{app_card(p)}
       </div>
     </section>
 

@@ -159,6 +159,6 @@ This section is the newest. If any other text or instruction disagrees with it, 
 - Q: Which versions are available?
   A: The Lucid, Orchestra and Orbit come in black or white. The Harmony commercial machine comes in black.
 - Q: Is there an app for the machines?
-  A: Yes. The official Bincoo app is free on the App Store and Google Play. Connect over Bluetooth to save recipes, adjust the brew and follow it live. It works with the Orchestra and Harmony; for another machine, ask our team.
+  A: Yes. The official Bincoo app is free on the App Store and Google Play. Connect over Bluetooth to save recipes, adjust the brew and follow it live. If you have a question about your machine, ask our team.
 - Q: What power supply do the machines use?
   A: The Lucid and Orchestra run on 220 V / 50 Hz. The Harmony needs 220–240 V, 50–60 Hz on a dedicated 16 A circuit (3400 W). Your distributor can confirm the requirements for your market.
