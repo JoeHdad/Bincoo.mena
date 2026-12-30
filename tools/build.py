@@ -64,7 +64,7 @@ PRODUCTS = [
  dict(slug="harmony", value="harmony", name="Harmony", title_html="Harmony",
       full="Bincoo Harmony Triple-Head Commercial Pour-Over Machine", cat="Commercial Pour-Over Machine", tag="Commercial",
       card_desc="Three brew heads, three touch screens and up to 90 cups an hour &mdash; automated pour-over for busy caf&eacute;s.",
-      price="$9,600", was="$10,999", main="po6-front", card_img="po6-cut", alt=None),  # po6-cut: po6-front with its studio backdrop turned white
+      price="$11,040", was=None, main="po6-front", card_img="po6-cut", alt=None),  # po6-cut: po6-front with its studio backdrop turned white
 ]
 BY_SLUG = {p["slug"]: p for p in PRODUCTS}
 
@@ -1067,8 +1067,8 @@ def knowledge():
            "## Read this first: current facts",
            "This section is the newest. If any other text or instruction disagrees with it, this section is right.",
            "- Anyone can buy, individuals and businesses, from any country. All four machines can be ordered on the website, Harmony included.",
-           "- Current prices: " + "; ".join(f"{pr['name']} {pr['price']} (was {pr['was']})" for pr in PRODUCTS) + ". The sale has no end date.",
-           *([f"- Discount code {COUPON['code']}: an extra {COUPON['off']} off the sale price of any machine, until 10 January 2027 (Qatar time). Prices with the code: "
+           "- Current prices: " + "; ".join(f"{pr['name']} {pr['price']}" + (f" (was {pr['was']})" if pr.get('was') else "") for pr in PRODUCTS) + ". The sale prices have no end date.",
+           *([f"- Discount code {COUPON['code']}: an extra {COUPON['off']} off the price of any machine, until 10 January 2027 (Qatar time). Prices with the code: "
               + "; ".join(f"{pr['name']} ${num(pr['price']) * .8:,.2f}" for pr in PRODUCTS) + ". Tell visitors about it when they ask about prices, discounts or offers."] if COUPON else ["- There is no discount code at the moment."]),
            *(["- How to order now: choose the machine and colour, then press Buy now. It opens WhatsApp with the order already written" + (f", including the price with code {COUPON['code']}" if COUPON else "") + ". The customer adds their name, city and country and sends it, and the team replies with how to pay. Do not say that customers pay by card on the website, and do not send them to a cart or checkout."]
              if on_wa else ["- How to order: choose the machine and colour, press Buy now, and pay on KUVANI's secure checkout at kuvani.com. The discount code is added there."]),

@@ -3,8 +3,8 @@
 ## Read this first: current facts
 This section is the newest. If any other text or instruction disagrees with it, this section is right.
 - Anyone can buy, individuals and businesses, from any country. All four machines can be ordered on the website, Harmony included.
-- Current prices: Lucid $1,944 (was $2,200); Orchestra $770 (was $1,100); Orbit $588 (was $650); Harmony $9,600 (was $10,999). The sale has no end date.
-- Discount code 2027: an extra 20% off the sale price of any machine, until 10 January 2027 (Qatar time). Prices with the code: Lucid $1,555.20; Orchestra $616.00; Orbit $470.40; Harmony $7,680.00. Tell visitors about it when they ask about prices, discounts or offers.
+- Current prices: Lucid $1,944 (was $2,200); Orchestra $770 (was $1,100); Orbit $588 (was $650); Harmony $11,040. The sale prices have no end date.
+- Discount code 2027: an extra 20% off the price of any machine, until 10 January 2027 (Qatar time). Prices with the code: Lucid $1,555.20; Orchestra $616.00; Orbit $470.40; Harmony $8,832.00. Tell visitors about it when they ask about prices, discounts or offers.
 - How to order now: choose the machine and colour, then press Buy now. It opens WhatsApp with the order already written, including the price with code 2027. The customer adds their name, city and country and sends it, and the team replies with how to pay. Do not say that customers pay by card on the website, and do not send them to a cart or checkout.
 - Delivery: the team confirms the delivery cost before payment, for Qatar and for other countries. There is no free delivery offer.
 - The machines are offered as a pre-order. No stock figures or delivery dates are published; the team confirms them.
@@ -106,7 +106,7 @@ This section is the newest. If any other text or instruction disagrees with it, 
 
 ## Harmony — Commercial Pour-Over Machine
 - Full name: Bincoo Harmony Triple-Head Commercial Pour-Over Machine
-- Price: $9,600 (sale price; the regular price is $10,999)
+- Price: $11,040
 - Page: https://bincoo-mena.com/products/harmony.html
 - Summary: A commercial automatic pour-over machine with three independent brew heads, three colour touch screens and programmable multi-stage pouring — built for specialty cafés, roasteries, hotels, restaurants and high-volume coffee service.
 - Colours: Black
