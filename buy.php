@@ -5,9 +5,9 @@
  */
 const ITEMS = array( 'lucid-black', 'lucid-white', 'orchestra-black', 'orchestra-white', 'orbit-black', 'orbit-white', 'harmony' );
 
-// TEMPORARY: card payment is not working, so Buy now opens WhatsApp with the order already written.
-// When payment works again, change true to false: Buy now goes back to KUVANI's checkout. Then run tools/build.py, so the chatbot knows too.
-const ORDER_ON_WHATSAPP = true;
+// If card payment ever stops working: true makes Buy now open WhatsApp with the order already written.
+// false sends customers to the checkout on kuvani.com. After a change, run tools/build.py, so the chatbot knows too.
+const ORDER_ON_WHATSAPP = false;
 const WHATSAPP = '97470510002';
 const PRICES   = array( 'lucid' => 1944, 'orchestra' => 770, 'orbit' => 588, 'harmony' => 11040 ); // same as tools/build.py
 const CODE_END = '2027-01-10T23:59:59+03:00';

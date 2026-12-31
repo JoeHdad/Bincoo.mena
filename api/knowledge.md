@@ -5,7 +5,7 @@ This section is the newest. If any other text or instruction disagrees with it, 
 - Anyone can buy, individuals and businesses, from any country. All four machines can be ordered on the website, Harmony included.
 - Current prices: Lucid $1,944 (was $2,200); Orchestra $770 (was $1,100); Orbit $588 (was $650); Harmony $11,040. The sale prices have no end date.
 - Discount code 2027: an extra 20% off the price of any machine, until 10 January 2027 (Qatar time). Prices with the code: Lucid $1,555.20; Orchestra $616.00; Orbit $470.40; Harmony $8,832.00. Tell visitors about it when they ask about prices, discounts or offers.
-- How to order now: choose the machine and colour, then press Buy now. It opens WhatsApp with the order already written, including the price with code 2027. The customer adds their name, city and country and sends it, and the team replies with how to pay. Do not say that customers pay by card on the website, and do not send them to a cart or checkout.
+- How to order: choose the machine and colour, press Buy now, and pay on KUVANI's secure checkout at kuvani.com. The discount code is added there.
 - Delivery: the team confirms the delivery cost before payment, for Qatar and for other countries. There is no free delivery offer.
 - The machines are offered as a pre-order. No stock figures or delivery dates are published; the team confirms them.
 - App: the official Bincoo app is free. iPhone (iOS 15 or later): https://apps.apple.com/app/id6775724631 Android: https://play.google.com/store/apps/details?id=com.bincoo.hello It is listed as "Bincoo咖啡" and has English and Arabic. It connects over Bluetooth to save recipes, adjust the brew and follow it live. It works with Orchestra and Harmony. Lucid has Bluetooth app control, but we have not confirmed that it is this app. We have not confirmed that Orbit works with it. For Lucid or Orbit, offer to connect the visitor with the team.
@@ -155,7 +155,7 @@ This section is the newest. If any other text or instruction disagrees with it, 
 - Q: How can I become an authorized distributor?
   A: Contact us with your company details and the market you cover. Distributor terms, including minimum orders, depend on the product and the market, and our team will walk you through them.
 - Q: Are there shipping fees?
-  A: For orders within Qatar, our team confirms any delivery cost before you pay. For other countries, our team confirms the shipping cost after your order. When you buy through a distributor, delivery is arranged by the distributor.
+  A: For orders within Qatar, any delivery cost is shown at checkout, before you pay. For other countries, our team confirms the shipping cost after your order. When you buy through a distributor, delivery is arranged by the distributor.
 - Q: Which versions are available?
   A: The Lucid, Orchestra and Orbit come in black or white. The Harmony commercial machine comes in black.
 - Q: Is there an app for the machines?
