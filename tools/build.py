@@ -241,7 +241,7 @@ def card(pr, i, p=""):
           {alt_img}
         </div>
         <div class="p-card__body">
-          <h3 class="p-card__name">{pr['name']}</h3>
+          <h3 class="p-card__name"><a href="{href}">{pr['name']}</a></h3>
           <span class="p-card__cat">{pr['cat']}</span>
           <p class="p-card__desc">{pr['card_desc']}</p>
           <div class="p-card__foot">
@@ -249,7 +249,6 @@ def card(pr, i, p=""):
             {swatches}
           </div>
           <div class="p-card__actions">
-            <a class="btn btn--sm" href="{href}">View details {I['arrow']}</a>
             {action}
           </div>
         </div>

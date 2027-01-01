@@ -445,7 +445,7 @@ html:not(.js) .preloader { display: none; }
 .p-card__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .p-card__actions .btn { flex: 1 1 150px; min-width: 0; }
 .p-card, .p-card__body { min-width: 0; }
-.p-card__link { position: absolute; inset: 0; z-index: 0; }
+.p-card__link { position: absolute; inset: 0; z-index: 1; } /* above the photo, so the whole card opens the product page */
 .p-card__actions, .p-card__actions *, .p-card__swatches { position: relative; z-index: 1; }
 .p-card__swatches { display: flex; margin-inline-end: -9px; }
 
